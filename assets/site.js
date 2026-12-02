@@ -18,19 +18,51 @@
   $('#burger').onclick = () => { const o = $('#hdrNav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
   $$('#hdrNav a').forEach((a) => a.addEventListener('click', () => $('#hdrNav').classList.remove('open')));
 
-  // hero slideshow + numbered strip (6 s per slide)
-  const slides = $$('.hero-slide'), strip = $$('.hero-strip li'); let i = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    i = (i + 1) % strip.length;
-    slides.forEach((s, k) => s.classList.toggle('is-active', k === i % slides.length));
-    strip.forEach((s, k) => { s.classList.remove('is-active'); void s.offsetWidth; s.classList.toggle('is-active', k === i); });
-  }, 6000);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hero search -> trade show finder in the app
+  const hm = $('#hMonth'), now = new Date();
+  for (let k = 0; k < 12; k++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + k, 1);
+    hm.insertAdjacentHTML('beforeend', `<option value="${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}">${MON[d.getMonth()]} ${d.getFullYear()}</option>`);
+  }
+  $('#hSearch').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p = new URLSearchParams();
+    new FormData(e.target).forEach((v, k) => { v = String(v).trim(); if (v) p.set(k, v); });
+    location.href = APP + 'tradeshows.html' + (p.toString() ? '?' + p : '');
+  });
+
+  // photo tour: 5 tabs over 3 photos, 6 s each, click to jump
+  const TOUR = [['', 'Open Explore \u2197'], ['tradeshows.html?view=calendar', 'Open the calendar \u2197'], ['alerts.html', 'Set up an alert \u2197'], ['compare.html', 'Compare shows \u2197'], ['pricing.html', 'For organisers \u2197']];
+  const tabs = $$('#tourTabs li'), photos = $$('.tour-slide'), bar = $('#tourBar'); let t = 0, timer;
+  const show = (k) => {
+    t = k;
+    tabs.forEach((li, j) => li.classList.toggle('is-active', j === k));
+    photos.forEach((p, j) => p.classList.toggle('is-active', j === k % photos.length));
+    $('#tourNum').textContent = `0${k + 1} / 0${tabs.length}`;
+    const go = $('#tourGo'); go.href = APP + TOUR[k][0]; go.textContent = TOUR[k][1];
+    bar.classList.remove('run'); void bar.offsetWidth; if (!reduce) bar.classList.add('run');
+    clearTimeout(timer); if (!reduce) timer = setTimeout(() => show((t + 1) % tabs.length), 6000);
+  };
+  tabs.forEach((li, k) => $('button', li).addEventListener('click', () => show(k)));
+  new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { show(0); o.disconnect(); } }, { threshold: 0.3 }).observe($('#tour'));
 
   // live data from the daily scan
   fetch('data/home-data.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const set = (k, v) => $$(`[data-stat="${k}"]`).forEach((el) => (el.textContent = v));
     set('shows', fmt(d.shows)); set('countries', fmt(d.countries)); set('cities', fmt(d.cities)); set('merged', fmt(d.merged));
     set('updated', new Date(d.updated).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
+
+    // hero ticket stack + city ticker
+    $('#tix').innerHTML = d.next.slice(0, 4).map((e) => {
+      const s = new Date(e.start + 'T00:00:00'), en = new Date((e.end || e.start) + 'T00:00:00'), days = Math.round((en - s) / 864e5) + 1;
+      return `<a class="tix-card" href="${APP}tradeshows.html?id=${e.id}"><span class="tix-stub"><small>${MON[s.getMonth()]}</small><b>${s.getDate()}</b></span>
+        <span class="tix-body"><small>${days > 1 ? days + ' days' : '1 day'}${e.country ? ' \u00b7 ' + esc(e.country) : ''}</small><b>${esc(nice(e.name))}</b><span><i class="fa fa-map-marker"></i> ${esc([e.venue, e.city].filter(Boolean).join(', '))}</span></span></a>`;
+    }).join('');
+    const places = [...new Set(d.next.map((e) => e.city).filter(Boolean).concat(['Berlin', 'Dubai', 'Las Vegas', 'Paris', 'Shanghai', 'London', 'S\u00e3o Paulo', 'Singapore', 'Milan', 'Tokyo']))];
+    const run = places.map((c) => `<span>${esc(c)}</span>`).join('');
+    $('#ticker').innerHTML = run + run;
 
     // next shows (Explore preview)
     $('#nextList').innerHTML = d.next.map((e) => {
@@ -56,6 +88,7 @@
         ${row('Dates', (e) => `${e.start} → ${e.end}`)}${row('City', (e) => esc(e.city || ''))}${row('Venue', (e) => esc(e.venue || ''))}</table>`;
     }
   }).catch(() => {
+    $('#tix').innerHTML = '';
     $('#nextList').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#miniCal').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
   });
