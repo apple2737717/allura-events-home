@@ -18,19 +18,69 @@
   $('#burger').onclick = () => { const o = $('#hdrNav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
   $$('#hdrNav a').forEach((a) => a.addEventListener('click', () => $('#hdrNav').classList.remove('open')));
 
-  // hero slideshow + numbered strip (6 s per slide)
-  const slides = $$('.hero-slide'), strip = $$('.hero-strip li'); let i = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    i = (i + 1) % strip.length;
-    slides.forEach((s, k) => s.classList.toggle('is-active', k === i % slides.length));
-    strip.forEach((s, k) => { s.classList.remove('is-active'); void s.offsetWidth; s.classList.toggle('is-active', k === i); });
-  }, 6000);
+  // hero slideshow + numbered strip + feature panel (6 s per slide; hover a strip item to preview it)
+  const slides = $$('.hero-slide'), strip = $$('.hero-strip li'), fp = $('#fp'); let i = 0, timer, FEAT = null;
+  const NAMES = ['Explore events', 'Trade show calendar', 'Personal alerts', 'Compare shows', 'For organisers'];
+  const GO = [['', 'Open Explore'], ['tradeshows.html?view=calendar', 'Open the calendar'], ['alerts.html', 'Set up an alert'], ['compare.html', 'Compare two shows'], ['create.html', 'Create an event']];
+  const paint = (k) => {
+    $('#fpN').textContent = '0' + (k + 1); $('#fpTitle').textContent = NAMES[k];
+    const go = $('#fpGo'); go.href = APP + GO[k][0]; go.firstChild.textContent = GO[k][1] + ' ';
+    if (!FEAT) return;
+    $('#fpBody').innerHTML = FEAT[k].body; $('#fpHow').textContent = FEAT[k].how;
+    $('#fpStats').innerHTML = FEAT[k].stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  };
+  const show = (k, restart) => {
+    i = k;
+    slides.forEach((s, j) => s.classList.toggle('is-active', j === k % slides.length));
+    strip.forEach((s, j) => { s.classList.remove('is-active'); void s.offsetWidth; s.classList.toggle('is-active', j === k); });
+    fp.classList.add('swap'); setTimeout(() => { paint(k); fp.classList.remove('swap'); }, 220);
+    if (restart) tick();
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % strip.length), 6000); };
+  strip.forEach((li, k) => li.addEventListener('mouseenter', () => { if (k !== i) show(k, true); }));
+  tick();
 
   // live data from the daily scan
   fetch('data/home-data.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const set = (k, v) => $$(`[data-stat="${k}"]`).forEach((el) => (el.textContent = v));
     set('shows', fmt(d.shows)); set('countries', fmt(d.countries)); set('cities', fmt(d.cities)); set('merged', fmt(d.merged));
     set('updated', new Date(d.updated).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
+
+    {
+    // feature panel content, one view per strip item
+    const dlen = (e) => Math.round((new Date(e.end + 'T00:00:00') - new Date(e.start + 'T00:00:00')) / 864e5) + 1;
+    const row = (e) => { const t = new Date(e.start + 'T00:00:00');
+      return `<div class="fv-row"><span class="fv-date"><small>${MON[t.getMonth()]}</small><b>${t.getDate()}</b></span><span class="fv-m"><b>${esc(nice(e.name))}</b><small>${esc([e.city, e.country].filter(Boolean).join(', '))}</small></span><span class="fv-len">${dlen(e)} day${dlen(e) > 1 ? 's' : ''}</span></div>`; };
+    const [cy, cm] = d.month.ym.split('-').map(Number), per = d.month.perDay, cdays = new Date(cy, cm, 0).getDate(), cfirst = new Date(cy, cm - 1, 1).getDay();
+    const vals = Object.values(per), cmax = Math.max(1, ...vals), ctotal = vals.reduce((x, y) => x + y, 0);
+    const topDay = +Object.keys(per).reduce((x, y) => (per[y] > per[x] ? y : x), Object.keys(per)[0] || '1');
+    const mname = new Date(cy, cm - 1, 1).toLocaleString('en-US', { month: 'long' });
+    const cal = `<div class="fv-cal-h"><b>${mname} ${cy}</b><span>shows starting per day</span></div><div class="fv-cal">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x) => `<i>${x}</i>`).join('')}${'<em></em>'.repeat(cfirst)}${Array.from({ length: cdays }, (_, k) => { const n = per[k + 1] || 0; return `<span class="${k + 1 === topDay ? 'top' : ''}" style="--h:${n ? (0.18 + 0.8 * n / cmax).toFixed(2) : 0.03}" title="${mname} ${k + 1}: ${n} shows">${n || ''}</span>`; }).join('')}</div>`;
+    const c = d.compare.length === 2 ? d.compare : d.next.slice(0, 2);
+    const cmpRow = (label, f) => `<tr><td>${label}</td>${c.map((e) => `<td title="${esc(f(e))}">${esc(f(e))}</td>`).join('')}</tr>`;
+    const fd = (s) => { const t = new Date(s + 'T00:00:00'); return `${MON[t.getMonth()]} ${t.getDate()}`; };
+    FEAT = [
+      { body: d.next.slice(0, 3).map(row).join(''),
+        how: 'Every upcoming show in one list, sorted by date. Filter by city, country, industry or month, and save the ones you plan to visit.',
+        stats: [[fmt(d.shows), 'upcoming shows'], [fmt(d.countries), 'countries'], [fmt(d.cities), 'cities']] },
+      { body: cal,
+        how: 'Darker days have more shows starting. Click a day to see them, or subscribe to the calendar feed.',
+        stats: [[fmt(ctotal), `starting in ${MON[cm - 1]}`], [`${MON[cm - 1]} ${topDay}`, `busiest day (${per[topDay] || 0})`], ['.ics', 'calendar feed']] },
+      { body: `<div class="fv-rule"><span>Industry: <b>${esc(d.alert.label)}</b></span><span>Where: <b>Anywhere</b></span><span>Notify: <b>Each morning</b></span></div>
+          <div class="fv-note"><i class="fa fa-bell"></i><div><b>${fmt(d.alert.matches)} upcoming shows match this alert</b><small>New matches appear in your bell, and as browser notifications if you turn them on.</small></div></div>`,
+        how: 'Save the industries, places and keywords you care about. Each morning\'s scan checks new listings against your alerts.',
+        stats: [[fmt(d.alert.matches), `${esc(d.alert.label)} matches`], ['Daily', 'scan, every morning'], [fmt(d.shows), 'shows checked']] },
+      { body: `<table class="fv-cmp"><tr><th></th>${c.map((e) => `<th title="${esc(nice(e.name))}">${esc(nice(e.name))}</th>`).join('')}</tr>
+          ${cmpRow('Dates', (e) => `${fd(e.start)} – ${fd(e.end)}`)}${cmpRow('Length', (e) => dlen(e) + (dlen(e) > 1 ? ' days' : ' day'))}${cmpRow('City', (e) => e.city || '')}${cmpRow('Country', (e) => e.country || '')}${cmpRow('Venue', (e) => e.venue || '')}</table>`,
+        how: 'Pick two shows and line them up: dates, length, venue, industries, organiser, and every site that lists them.',
+        stats: [['2', 'shows side by side'], [fmt(d.merged), 'duplicates merged'], ['3', 'listing sources']] },
+      { body: `<ol class="fv-steps"><li>List your event<small>Free</small></li><li>Sell tickets<small>$1 per attendee</small></li><li>Boost to the front page<small>Business plan</small></li></ol>`,
+        how: 'Hosting a show? Publish it free, sell tickets, and reach people already browsing events in your city.',
+        stats: [['$0', 'to list an event'], ['$1', 'flat attendee fee'], [fmt(d.cities), 'cities covered']] },
+    ];
+    paint(i);
+    }
 
     // next shows (Explore preview)
     $('#nextList').innerHTML = d.next.map((e) => {
@@ -56,6 +106,7 @@
         ${row('Dates', (e) => `${e.start} → ${e.end}`)}${row('City', (e) => esc(e.city || ''))}${row('Venue', (e) => esc(e.venue || ''))}</table>`;
     }
   }).catch(() => {
+    $('#fpBody').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#nextList').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#miniCal').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
   });
