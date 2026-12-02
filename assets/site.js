@@ -18,34 +18,29 @@
   $('#burger').onclick = () => { const o = $('#hdrNav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
   $$('#hdrNav a').forEach((a) => a.addEventListener('click', () => $('#hdrNav').classList.remove('open')));
 
-  // hero slideshow + numbered strip + feature panel (6 s per slide; hover a strip item to preview it)
-  const slides = $$('.hero-slide'), strip = $$('.hero-strip li'), fp = $('#fp'), HOME = !!fp; let i = 0, timer, FEAT = null;
-  const NAMES = ['Explore events', 'Trade show calendar', 'Personal alerts', 'Compare shows', 'For organisers'];
-  const TAGS = ['Upcoming shows, sorted by date', 'See which days are busiest', 'Get told when a matching show is added', 'Two shows, side by side', 'List, sell tickets, get seen'];
-  const GO = [['', 'Open Explore'], ['tradeshows.html?view=calendar', 'Open the calendar'], ['alerts.html', 'Set up an alert'], ['compare.html', 'Compare two shows'], ['create.html', 'Create an event']];
-  const paint = (k) => {
-    $('#fpN').textContent = '0' + (k + 1); $('#fpTitle').textContent = NAMES[k]; $('#fpTag').textContent = TAGS[k];
-    const go = $('#fpGo'); go.href = APP + GO[k][0]; go.firstChild.textContent = GO[k][1] + ' ';
-    if (!FEAT) return;
-    $('#fpBody').innerHTML = FEAT[k].body;
-    $('#fpStats').innerHTML = FEAT[k].stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
-  };
-  const show = (k, restart) => {
+  // hero: three highlight slides (background photo, heading and visual change together, 7 s each)
+  const hero = $('#hero'), HOME = !!hero;
+  const slides = $$('.hero-slide'), tabs = $$('.hs-tabs button'), items = $$('.hs-item'), cards = $$('.hv-card');
+  let i = 0, timer;
+  const show = (k) => {
     i = k;
-    slides.forEach((s, j) => s.classList.toggle('is-active', j === k % slides.length));
-    strip.forEach((s, j) => { s.classList.remove('is-active'); void s.offsetWidth; s.classList.toggle('is-active', j === k); });
-    fp.classList.add('swap'); setTimeout(() => { paint(k); fp.classList.remove('swap'); }, 220);
-    if (restart) tick();
+    [slides, items, cards].forEach((set) => set.forEach((el, j) => el.classList.toggle('is-active', j === k)));
+    tabs.forEach((t, j) => { t.classList.remove('is-active'); void t.offsetWidth; t.classList.toggle('is-active', j === k); t.setAttribute('aria-selected', j === k); });
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tick = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % strip.length), 6000); };
-  strip.forEach((li, k) => li.addEventListener('mouseenter', () => { if (k !== i) show(k, true); }));
-  if (HOME) tick();
+  const tick = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % tabs.length), 7000); };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { show(k); tick(); }));
+  if (HOME) {
+    tick();
+    fetch('data/company.json', { cache: 'no-cache' }).then((r) => r.json()).then((c) => {
+      if (c.logos && c.logos.length) $('#hvLogos').innerHTML = c.logos.map((l) => `<img src="${esc(l.src)}" alt="${esc(l.name)}" title="${esc(l.name)}">`).join('');
+    }).catch(() => {});
+  }
 
   // live data from the daily scan
   fetch('data/home-data.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const set = (k, v) => $$(`[data-stat="${k}"]`).forEach((el) => (el.textContent = v));
-    set('shows', fmt(d.shows)); set('countries', fmt(d.countries)); set('cities', fmt(d.cities)); set('merged', fmt(d.merged));
+    set('shows', fmt(d.shows)); set('countries', fmt(d.countries)); set('cities', fmt(d.cities)); set('merged', fmt(d.merged)); if (d.industries) set('industries', fmt(d.industries));
     set('updated', new Date(d.updated).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
     if (!HOME) return;
 
@@ -62,36 +57,10 @@
         return `<a href="${ts('month', r.month)}" title="${fmt(r.n)} shows"><b>${fmt(r.n)}</b><span style="--h:${(r.n / mmx * 100).toFixed(1)}%"></span><small>${MON[mm - 1]}${mm === 1 ? `<em>${yy}</em>` : ''}</small></a>`; }).join('');
     }
 
-    {
-    // feature panel content, one view per strip item
-    const dlen = (e) => Math.round((new Date(e.end + 'T00:00:00') - new Date(e.start + 'T00:00:00')) / 864e5) + 1;
-    const row = (e) => { const t = new Date(e.start + 'T00:00:00');
-      return `<div class="fv-row"><span class="fv-date"><small>${MON[t.getMonth()]}</small><b>${t.getDate()}</b></span><span class="fv-m"><b>${esc(nice(e.name))}</b><small>${esc([e.city, e.country].filter(Boolean).join(', '))}</small></span></div>`; };
-    const [cy, cm] = d.month.ym.split('-').map(Number), per = d.month.perDay, cdays = new Date(cy, cm, 0).getDate(), cfirst = new Date(cy, cm - 1, 1).getDay();
-    const vals = Object.values(per), cmax = Math.max(1, ...vals), ctotal = vals.reduce((x, y) => x + y, 0);
-    const topDay = +Object.keys(per).reduce((x, y) => (per[y] > per[x] ? y : x), Object.keys(per)[0] || '1');
-    const mname = new Date(cy, cm - 1, 1).toLocaleString('en-US', { month: 'long' });
-    const cal = `<div class="fv-cal-h"><b>${mname} ${cy}</b><span><i class="fv-key"></i>brighter = more shows</span></div><div class="fv-cal">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x) => `<i>${x}</i>`).join('')}${'<em></em>'.repeat(cfirst)}${Array.from({ length: cdays }, (_, k) => { const n = per[k + 1] || 0; return `<span class="${k + 1 === topDay ? 'top' : ''}" style="--h:${n ? (0.18 + 0.8 * n / cmax).toFixed(2) : 0.03}" title="${mname} ${k + 1}: ${n} shows">${k + 1}</span>`; }).join('')}</div>`;
-    const c = d.compare.length === 2 ? d.compare : d.next.slice(0, 2);
-    const cmpRow = (label, f) => `<tr><td>${label}</td>${c.map((e) => `<td title="${esc(f(e))}">${esc(f(e))}</td>`).join('')}</tr>`;
-    const fd = (s) => { const t = new Date(s + 'T00:00:00'); return `${MON[t.getMonth()]} ${t.getDate()}`; };
-    FEAT = [
-      { body: d.next.slice(0, 4).map(row).join(''),
-        stats: [[fmt(d.shows), 'shows'], [fmt(d.countries), 'countries'], [fmt(d.cities), 'cities']] },
-      { body: cal,
-        stats: [[fmt(ctotal), `in ${MON[cm - 1]}`], [`${MON[cm - 1]} ${topDay}`, 'busiest day'], ['.ics', 'calendar sync']] },
-      { body: `<div class="fv-alert"><div class="fv-rule"><small class="fv-lbl">Your alert</small><span>${esc(d.alert.label)}</span><span>Anywhere</span></div>
-          <div class="fv-big"><b>${fmt(d.alert.matches)}</b><span>shows match<br>this alert</span></div></div>
-          <ol class="fv-flow"><li><i class="fa fa-sliders"></i><b>Pick</b>topics &amp; places</li><li><i class="fa fa-refresh"></i><b>We check</b>every morning</li><li><i class="fa fa-bell"></i><b>You're told</b>bell or browser</li></ol>`,
-        stats: [[fmt(d.alert.matches), 'matches now'], ['Daily', 'checks'], ['Free', 'weekly alert']] },
-      { body: `<table class="fv-cmp"><tr><th></th>${c.map((e) => `<th title="${esc(nice(e.name))}">${esc(nice(e.name))}</th>`).join('')}</tr>
-          ${cmpRow('Dates', (e) => `${fd(e.start)} – ${fd(e.end)}`)}${cmpRow('Length', (e) => dlen(e) + (dlen(e) > 1 ? ' days' : ' day'))}${cmpRow('City', (e) => e.city || '')}${cmpRow('Venue', (e) => e.venue || '')}</table>`,
-        stats: [[fmt(d.shows), 'shows to compare'], [fmt(d.merged), 'duplicates merged'], ['3', 'sources checked']] },
-      { body: `<ol class="fv-steps"><li>List your event<small>Free</small></li><li>Sell tickets<small>$1 per attendee</small></li><li>Boost to the front page<small>Business plan</small></li></ol>`,
-        stats: [['$0', 'to list'], ['$1', 'per ticket'], [fmt(d.cities), 'cities']] },
-    ];
-    paint(i);
-    }
+    // hero "my calendar" preview: three upcoming shows with the kind of status a saved show gets
+    const TAG = [['bookmark', 'Tracking'], ['bell', 'Alert on'], ['columns', 'Comparing']];
+    $('#hvSaved').innerHTML = d.next.slice(0, 3).map((e, k) => { const t = new Date(e.start + 'T00:00:00');
+      return `<a class="hv-row" href="${APP}tradeshows.html?id=${e.id}"><span class="hv-date"><small>${MON[t.getMonth()]}</small><b>${t.getDate()}</b></span><span class="hv-m"><b>${esc(nice(e.name))}</b><small>${esc([e.city, e.country].filter(Boolean).join(', '))}</small></span><span class="hv-tag"><i class="fa fa-${TAG[k][0]}"></i>${TAG[k][1]}</span></a>`; }).join('');
 
     // next shows (Explore preview)
     $('#nextList').innerHTML = d.next.map((e) => {
@@ -118,8 +87,8 @@
     }
   }).catch(() => {
     if (!HOME) return;
+    $('#hvSaved').innerHTML = '';
     $('#fdCats').innerHTML = '<span class="muted">Live data appears after the first scan.</span>';
-    $('#fpBody').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#nextList').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#miniCal').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
   });
