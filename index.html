@@ -16,85 +16,50 @@
 <body>
 
 <header class="hdr" id="hdr"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Allura Events"><img class="logo-dark" src="assets/brand/allura-events-logo.png" alt="Allura Events"><img class="logo-light" src="assets/brand/allura-events-logo-light.png" alt=""></a>
+  <a class="logo" href="#top" aria-label="Allura Events"><img src="assets/brand/allura-events-logo-light.png" alt="Allura Events"></a>
   <nav class="hdr-nav" id="hdrNav">
-    <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#organisers">Organisers</a><a class="nav-app" data-app="">Open Allura Events ↗</a>
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#organisers">Organisers</a>
   </nav>
   <div class="hdr-right">
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa fa-bars"></i></button>
-    <div class="hdr-create">
-      <a class="hc-btn" data-app="create.html" aria-describedby="hcPop"><i class="fa fa-plus"></i><span class="hc-txt">Create event<small>Free to list</small></span></a>
-      <div class="hc-pop" id="hcPop" role="tooltip">
-        <div class="hc-pop-k">For organisers</div>
-        <ul>
-          <li><i class="fa fa-check"></i><span><b>List for free.</b> Your event goes live in minutes.</span></li>
-          <li><i class="fa fa-ticket"></i><span><b>Sell tickets.</b> Flat $1 fee, paid by the attendee.</span></li>
-          <li><i class="fa fa-bolt"></i><span><b>Get seen.</b> Boost onto the Allura Events front page.</span></li>
-        </ul>
-        <div class="hc-pop-a"><a class="btn btn-primary" data-app="create.html">Create an event ↗</a><a class="link" data-app="pricing.html">Pricing</a></div>
-      </div>
-    </div>
     <a class="hdr-cta" data-app="">Open Allura Events ↗</a>
   </div>
 </div></header>
 
 <main id="top">
-  <!-- hero: light split layout. Copy on a plain background, photo in a frame, live numbers as tabs -->
-  <section class="hv" id="hero" aria-label="What Allura Events does">
-    <h1 class="sr-only">Allura Events: discover trade shows worldwide</h1>
-    <div class="wrap hv-grid">
-      <div class="hv-copies">
-        <div class="hv-copy is-active">
-          <div class="hv-kicker"><span>01</span>Explore events</div>
-          <p class="hv-h">Find the trade shows <em>worth the trip.</em></p>
-          <p class="hv-sub">Expos and conferences worldwide, collected every morning and de-duplicated, so you see each show once, with its real dates.</p>
-          <div class="ctas"><a class="btn btn-primary btn-lg" data-app="">Start exploring ↗</a><a class="btn btn-ghost btn-lg" data-app="tradeshows.html">Browse trade shows</a></div>
-        </div>
-        <div class="hv-copy" aria-hidden="true">
-          <div class="hv-kicker"><span>02</span>Trade show calendar</div>
-          <p class="hv-h">Your year of expos, <em>on one calendar.</em></p>
-          <p class="hv-sub">A month view of every show, filtered by country, city and industry, with a one-click calendar feed for your team.</p>
-          <div class="ctas"><a class="btn btn-primary btn-lg" data-app="tradeshows.html?view=calendar">Open the calendar ↗</a><a class="btn btn-ghost btn-lg" data-app="tradeshows.html">See the list</a></div>
-        </div>
-        <div class="hv-copy" aria-hidden="true">
-          <div class="hv-kicker"><span>03</span>Personal alerts</div>
-          <p class="hv-h">Hear about new shows <em>the day they appear.</em></p>
-          <p class="hv-sub">Choose the industries, places and keywords you care about. When the morning scan finds a match, it lands in your bell.</p>
-          <div class="ctas"><a class="btn btn-primary btn-lg" data-app="alerts.html">Set up an alert ↗</a><a class="btn btn-ghost btn-lg" data-app="pro.html">Instant alerts with Pro</a></div>
-        </div>
-        <div class="hv-copy" aria-hidden="true">
-          <div class="hv-kicker"><span>04</span>Compare shows</div>
-          <p class="hv-h">Two expos, one decision, <em>side by side.</em></p>
-          <p class="hv-sub">Line up dates, venue, industries and organiser. Shows listed on several sites are already merged into one.</p>
-          <div class="ctas"><a class="btn btn-primary btn-lg" data-app="compare.html">Compare shows ↗</a><a class="btn btn-ghost btn-lg" data-app="tradeshows.html">Pick two shows</a></div>
-        </div>
-        <div class="hv-copy" aria-hidden="true">
-          <div class="hv-kicker"><span>05</span>For organisers</div>
-          <p class="hv-h">Put your show in front of <em>the right visitors.</em></p>
-          <p class="hv-sub">List for free, sell tickets with a flat $1 attendee fee, and boost your event onto the Allura Events front page.</p>
-          <div class="ctas"><a class="btn btn-primary btn-lg" data-app="create.html">Create an event ↗</a><a class="btn btn-ghost btn-lg" data-app="pricing.html">How pricing works</a></div>
-        </div>
-      </div>
-      <div class="hv-visual">
-        <div class="hv-frame" aria-hidden="true">
-        <div class="hv-photo is-active" style="background-image:url(assets/media/ts-explore.webp)"></div>
-        <div class="hv-photo" style="background-image:url(assets/media/ts-calendar.webp)"></div>
-        <div class="hv-photo" style="background-image:url(assets/media/ts-alerts.webp)"></div>
-        <div class="hv-photo" style="background-image:url(assets/media/ts-compare.webp)"></div>
-        <div class="hv-photo" style="background-image:url(assets/media/ts-organisers.webp)"></div>
-          <span class="hv-live"><i></i>Live · updated <b data-stat="updated">daily</b></span>
-        </div>
-        <aside class="hv-card" id="hxCard" aria-live="polite"></aside>
-      </div>
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide is-active" style="background-image:url(assets/media/hero-street.webp)"></div>
+      <div class="hero-slide" style="background-image:url(assets/media/slide-skyline.webp)"></div>
+      <div class="hero-slide" style="background-image:url(assets/media/slide-capital.webp)"></div>
     </div>
-    <ol class="wrap hv-tabs" id="hxDock">
-      <li class="is-active"><button type="button"><span class="hv-prog"><i></i></span><span class="hv-tl"><span>01</span>Explore events</span><b data-stat="shows">—</b><small>upcoming shows</small></button></li>
-      <li><button type="button"><span class="hv-prog"><i></i></span><span class="hv-tl"><span>02</span>Trade show calendar</span><b data-stat="countries">—</b><small>countries</small></button></li>
-      <li><button type="button"><span class="hv-prog"><i></i></span><span class="hv-tl"><span>03</span>Personal alerts</span><b data-stat="updated">—</b><small>last refreshed</small></button></li>
-      <li><button type="button"><span class="hv-prog"><i></i></span><span class="hv-tl"><span>04</span>Compare shows</span><b data-stat="merged">—</b><small>duplicates merged</small></button></li>
-      <li><button type="button"><span class="hv-prog"><i></i></span><span class="hv-tl"><span>05</span>For organisers</span><b data-stat="cities">—</b><small>host cities</small></button></li>
-    </ol>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Allura Events</div>
+        <h1>Every event worth going to. <em>One place.</em></h1>
+        <p class="hero-sub">Concerts, nights out and <b data-stat="shows">thousands of</b> trade shows worldwide, collected every morning, de-duplicated, and searchable by city, date and industry.</p>
+        <div class="ctas"><a class="btn btn-primary btn-lg" data-app="">Start exploring ↗</a><a class="btn btn-ghost btn-lg" data-app="tradeshows.html">Browse trade shows</a></div>
+      </div>
+      <ul class="hero-strip">
+        <li class="is-active"><a data-app=""><span class="n">01</span><strong>Explore events</strong></a></li>
+        <li><a data-app="tradeshows.html?view=calendar"><span class="n">02</span><strong>Trade show calendar</strong></a></li>
+        <li><a data-app="alerts.html"><span class="n">03</span><strong>Personal alerts</strong></a></li>
+        <li><a data-app="compare.html"><span class="n">04</span><strong>Compare shows</strong></a></li>
+        <li><a data-app="pricing.html"><span class="n">05</span><strong>For organisers</strong></a></li>
+      </ul>
+    </div>
   </section>
+
+  <!-- live numbers -->
+  <section class="stat-band" aria-label="Live numbers"><div class="wrap">
+    <div><b data-stat="shows">—</b><span>upcoming trade shows</span></div>
+    <div><b data-stat="countries">—</b><span>countries</span></div>
+    <div><b data-stat="cities">—</b><span>cities</span></div>
+    <div><b data-stat="merged">—</b><span>duplicates merged</span></div>
+    <div><b data-stat="updated">Daily</b><span>refreshed every morning</span></div>
+  </div></section>
 
   <!-- 01 explore -->
   <section class="sec" id="features"><div class="wrap fr-grid">

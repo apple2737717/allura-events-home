@@ -1,6 +1,0 @@
-Hero photos (free Unsplash licence, https://unsplash.com/license):
-ts-explore: unsplash.com/photos/g7iSoF8NwYA
-ts-calendar: unsplash.com/photos/KVvEpFVq_-U
-ts-alerts: unsplash.com/photos/nOvIa_x_tfo
-ts-compare: unsplash.com/photos/BKpOVik79lA
-ts-organisers: unsplash.com/photos/rngipgK6gDo
