@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allura Events — every event worth going to, in one place</title>
+<meta name="description" content="Concerts, nights out and thousands of trade shows worldwide, collected every morning, de-duplicated and searchable by city, date and industry.">
+<meta name="theme-color" content="#171717">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="hdr" id="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Allura Events"><img src="assets/brand/allura-events-logo-light.png" alt="Allura Events"></a>
+  <nav class="hdr-nav" id="hdrNav">
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#organisers">Organisers</a>
+  </nav>
+  <div class="hdr-right">
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa fa-bars"></i></button>
+    <a class="hdr-cta" data-app="">Open Allura Events ↗</a>
+  </div>
+</div></header>
+
+<main id="top">
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide is-active" style="background-image:url(assets/media/hero-street.webp)"></div>
+      <div class="hero-slide" style="background-image:url(assets/media/slide-skyline.webp)"></div>
+      <div class="hero-slide" style="background-image:url(assets/media/slide-capital.webp)"></div>
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Allura Events</div>
+        <h1>Every event worth going to. <em>One place.</em></h1>
+        <p class="hero-sub">Concerts, nights out and <b data-stat="shows">thousands of</b> trade shows worldwide, collected every morning, de-duplicated, and searchable by city, date and industry.</p>
+        <div class="ctas"><a class="btn btn-primary btn-lg" data-app="">Start exploring ↗</a><a class="btn btn-ghost btn-lg" data-app="tradeshows.html">Browse trade shows</a></div>
+      </div>
+      <ul class="hero-strip">
+        <li class="is-active"><a data-app=""><span class="n">01</span><strong>Explore events</strong></a></li>
+        <li><a data-app="tradeshows.html?view=calendar"><span class="n">02</span><strong>Trade show calendar</strong></a></li>
+        <li><a data-app="alerts.html"><span class="n">03</span><strong>Personal alerts</strong></a></li>
+        <li><a data-app="compare.html"><span class="n">04</span><strong>Compare shows</strong></a></li>
+        <li><a data-app="pricing.html"><span class="n">05</span><strong>For organisers</strong></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- live numbers -->
+  <section class="stat-band" aria-label="Live numbers"><div class="wrap">
+    <div><b data-stat="shows">—</b><span>upcoming trade shows</span></div>
+    <div><b data-stat="countries">—</b><span>countries</span></div>
+    <div><b data-stat="cities">—</b><span>cities</span></div>
+    <div><b data-stat="merged">—</b><span>duplicates merged</span></div>
+    <div><b data-stat="updated">Daily</b><span>refreshed every morning</span></div>
+  </div></section>
+
+  <!-- 01 explore -->
+  <section class="sec" id="features"><div class="wrap fr-grid">
+    <div class="fr-copy">
+      <div class="label">01 · Explore</div>
+      <h2>Find what's on, <em>anywhere</em>.</h2>
+      <p>Pick a city and see what's happening today, this weekend or this month. Filter by category, price and date, and save the events you like.</p>
+      <ul class="fr-list"><li>30,000+ cities, one search box</li><li>Music, nightlife, arts, food, business and more</li><li>Save, share and add events to your calendar</li></ul>
+      <a class="btn btn-primary" data-app="">Open Explore ↗</a>
+    </div>
+    <div class="fr-visual"><div class="next-list" id="nextList"><div class="muted">Loading upcoming shows…</div></div></div>
+  </div></section>
+
+  <!-- 02 calendar -->
+  <section class="sec light"><div class="wrap fr-grid rev">
+    <div class="fr-copy">
+      <div class="label">02 · Trade shows</div>
+      <h2>Every trade show, <em>on one calendar</em>.</h2>
+      <p>We check EventsEye, AllEvents and Luma every morning, merge the duplicates, and drop shows once they're over. Browse as a list or a month calendar, filter by industry, and subscribe to the feed.</p>
+      <ul class="fr-list"><li>Exact dates, venues, organisers and websites</li><li>Filter by country, city, industry and month</li><li>One-click .ics calendar subscription</li></ul>
+      <a class="btn btn-dark" data-app="tradeshows.html?view=calendar">Open the calendar ↗</a>
+    </div>
+    <div class="fr-visual"><div class="mini-cal" id="miniCal"><div class="muted">Loading this month…</div></div></div>
+  </div></section>
+
+  <!-- 03 alerts + compare -->
+  <section class="sec"><div class="wrap">
+    <div class="label">03 · Stay ahead</div>
+    <h2 class="sec-title">Alerts and side-by-side comparisons</h2>
+    <div class="duo">
+      <div class="duo-card">
+        <div class="duo-h"><i class="fa fa-bell-o"></i> Personal alerts</div>
+        <p>Tell us the industries, places and keywords you care about. When the morning scan finds a new matching show, it's in your bell — and your browser notifications, if you want them.</p>
+        <div class="alert-demo" id="alertDemo"></div>
+        <a class="link" data-app="alerts.html">Set up an alert ↗</a>
+      </div>
+      <div class="duo-card">
+        <div class="duo-h"><i class="fa fa-columns"></i> Compare shows</div>
+        <p>Choosing between two expos? Line them up: dates, length, venue, industries, organiser, and where each is listed.</p>
+        <div id="cmpDemo"></div>
+        <a class="link" data-app="compare.html">Try compare ↗</a>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- how it works -->
+  <section class="sec light" id="how"><div class="wrap">
+    <div class="label">How it works</div>
+    <h2 class="sec-title">Built on fresh data, every day</h2>
+    <div class="steps">
+      <div class="step"><span>01</span><h3>Scan</h3><p>Every morning we check each source for new and changed listings — only what changed, never the whole site again.</p></div>
+      <div class="step"><span>02</span><h3>Merge</h3><p>The same show listed on several sites becomes one entry, keeping the best dates and every source link.</p></div>
+      <div class="step"><span>03</span><h3>Clean</h3><p>Shows disappear the moment they end, and listings their sources drop are retired after 10 days.</p></div>
+    </div>
+  </div></section>
+
+  <!-- pricing -->
+  <section class="sec" id="pricing"><div class="wrap">
+    <div class="label">eventsPro</div>
+    <h2 class="sec-title">Free to browse. <span class="accent">Pro</span> when you need more.</h2>
+    <div class="plan-mini">
+      <a data-app="pro.html"><b>Free</b><span>$0</span><small>50 results per search · 10 show details a month · 1 weekly alert</small></a>
+      <a data-app="pro.html" class="hot"><b>events<em>Pro</em></b><span>$9<i>/mo</i></span><small>Every show, full-year calendar, instant alerts, compare and export</small></a>
+      <a data-app="pro.html"><b>Business</b><span>$49<i>/mo</i></span><small>Everything in Pro, plus 2 front-page boosts a month and organiser analytics</small></a>
+    </div>
+  </div></section>
+
+  <!-- organisers -->
+  <section class="org-band" id="organisers"><div class="wrap">
+    <div>
+      <div class="label">For organisers</div>
+      <h2>Do you host events?</h2>
+      <p>List for free, sell tickets with a flat $1 attendee fee, and boost your event onto the Allura Events front page.</p>
+      <div class="ctas"><a class="btn btn-primary btn-lg" data-app="create.html">Create an event ↗</a><a class="btn btn-ghost btn-lg" data-app="pricing.html">How pricing works</a></div>
+    </div>
+  </div></section>
+
+  <section class="final-cta"><div class="wrap">
+    <h2>Ready to find your next <em>event</em>?</h2>
+    <a class="btn btn-primary btn-lg" data-app="">Start exploring ↗</a>
+  </div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div class="ftr-brand">
+      <img src="assets/brand/allura-events-logo-light.png" alt="Allura Events">
+      <p>Concerts, nights out and trade shows worldwide, in one place.</p>
+      <span class="ftr-live"><i></i>Updated <b data-stat="updated">daily</b> · <b data-stat="shows">—</b> shows</span>
+    </div>
+    <nav class="ftr-col" aria-label="Discover">
+      <h4>Discover</h4>
+      <a data-app="">Explore events</a><a data-app="tradeshows.html">Trade shows</a><a data-app="tradeshows.html?view=calendar">Show calendar</a><a data-app="alerts.html">Alerts</a><a data-app="compare.html">Compare shows</a>
+    </nav>
+    <nav class="ftr-col" aria-label="Organisers">
+      <h4>Organisers</h4>
+      <a data-app="create.html">Create an event</a><a data-app="pricing.html">Pricing</a><a data-app="promote.html">Promote</a><a data-app="ticketing.html">Ticketing</a><a data-app="pro.html">eventsPro</a>
+    </nav>
+    <nav class="ftr-col" aria-label="Company">
+      <h4>Company</h4>
+      <a data-app="about.html">About</a><a data-app="careers.html">Careers</a><a data-app="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="ftr-bottom"><span>© <span id="yr"></span> Allura Events</span><span class="ftr-legal"><a data-app="terms.html">Terms</a><a data-app="privacy.html">Privacy</a><a href="#top">Back to top ↑</a></span></div>
+</div></footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
