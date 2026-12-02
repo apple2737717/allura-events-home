@@ -19,7 +19,7 @@
   $$('#hdrNav a').forEach((a) => a.addEventListener('click', () => $('#hdrNav').classList.remove('open')));
 
   // hero slideshow + numbered strip + feature panel (6 s per slide; hover a strip item to preview it)
-  const slides = $$('.hero-slide'), strip = $$('.hero-strip li'), fp = $('#fp'); let i = 0, timer, FEAT = null;
+  const slides = $$('.hero-slide'), strip = $$('.hero-strip li'), fp = $('#fp'), HOME = !!fp; let i = 0, timer, FEAT = null;
   const NAMES = ['Explore events', 'Trade show calendar', 'Personal alerts', 'Compare shows', 'For organisers'];
   const GO = [['', 'Open Explore'], ['tradeshows.html?view=calendar', 'Open the calendar'], ['alerts.html', 'Set up an alert'], ['compare.html', 'Compare two shows'], ['create.html', 'Create an event']];
   const paint = (k) => {
@@ -39,13 +39,27 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tick = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % strip.length), 6000); };
   strip.forEach((li, k) => li.addEventListener('mouseenter', () => { if (k !== i) show(k, true); }));
-  tick();
+  if (HOME) tick();
 
   // live data from the daily scan
   fetch('data/home-data.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const set = (k, v) => $$(`[data-stat="${k}"]`).forEach((el) => (el.textContent = v));
     set('shows', fmt(d.shows)); set('countries', fmt(d.countries)); set('cities', fmt(d.cities)); set('merged', fmt(d.merged));
     set('updated', new Date(d.updated).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
+    if (!HOME) return;
+
+    // find shows your way: every link opens the trade-show page with that filter applied
+    if (d.browse) {
+      const B = d.browse, ts = (k, v) => `${APP}tradeshows.html?${k}=${encodeURIComponent(v)}`;
+      $('#fdCats').innerHTML = B.cats.map((c) => `<a class="fd-chip" href="${ts('q', c.q)}"><i class="fa fa-${esc(c.icon)}"></i>${esc(c.label)}<b>${fmt(c.n)}</b></a>`).join('');
+      const list = (rows, key) => { const mx = Math.max(1, ...rows.map((r) => r.n));
+        return rows.map((r, k) => `<li><a href="${ts(key, r[key])}"><span class="fd-k">${String(k + 1).padStart(2, '0')}</span><span class="fd-name">${esc(r[key])}</span><b>${fmt(r.n)}</b><i style="--w:${(r.n / mx * 100).toFixed(1)}%"></i></a></li>`).join(''); };
+      $('#fdCities').innerHTML = list(B.cities, 'city');
+      $('#fdCountries').innerHTML = list(B.countries, 'country');
+      const mmx = Math.max(1, ...B.months.map((r) => r.n));
+      $('#fdMonths').innerHTML = B.months.map((r) => { const [yy, mm] = r.month.split('-').map(Number);
+        return `<a href="${ts('month', r.month)}" title="${fmt(r.n)} shows"><b>${fmt(r.n)}</b><span style="--h:${(r.n / mmx * 100).toFixed(1)}%"></span><small>${MON[mm - 1]}${mm === 1 ? `<em>${yy}</em>` : ''}</small></a>`; }).join('');
+    }
 
     {
     // feature panel content, one view per strip item
@@ -107,8 +121,20 @@
         ${row('Dates', (e) => `${e.start} → ${e.end}`)}${row('City', (e) => esc(e.city || ''))}${row('Venue', (e) => esc(e.venue || ''))}</table>`;
     }
   }).catch(() => {
+    if (!HOME) return;
+    $('#fdCats').innerHTML = '<span class="muted">Live data appears after the first scan.</span>';
     $('#fpBody').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#nextList').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
     $('#miniCal').innerHTML = '<div class="muted">Live data appears after the first scan.</div>';
   });
+
+  // testimonials: content lives in data/testimonials.json; the section stays hidden until it has quotes
+  const qg = $('#qGrid');
+  if (qg) fetch('data/testimonials.json', { cache: 'no-cache' }).then((r) => r.json()).then((t) => {
+    const items = (t.items || []).filter((x) => x.quote);
+    if (!items.length) return;
+    qg.innerHTML = items.map((x) => `<figure class="q-card">${x.sample ? '<span class="q-tag">Example</span>' : ''}<i class="fa fa-quote-left"></i>
+      <blockquote>${esc(x.quote)}</blockquote><figcaption><span class="q-av"><i class="fa fa-${esc(x.icon || 'user')}"></i></span><span><b>${esc(x.name)}</b><small>${esc(x.role)}</small></span></figcaption></figure>`).join('');
+    $('#testimonials').hidden = false;
+  }).catch(() => {});
 })();

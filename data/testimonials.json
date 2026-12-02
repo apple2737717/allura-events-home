@@ -1,0 +1,8 @@
+{
+  "_note": "Replace these with real quotes (with the person's permission) and set sample to false. While sample is true the card shows an 'Example' tag.",
+  "items": [
+    { "sample": true, "quote": "We used to keep a spreadsheet of expos across three sites. Now it's one calendar, and the alerts tell us when a new packaging show is announced.", "name": "Name Surname", "role": "Exhibition manager, packaging supplier", "icon": "cube" },
+    { "sample": true, "quote": "Comparing two shows side by side made the decision easy: same week, different cities, and we could see which one fitted our team.", "name": "Name Surname", "role": "Marketing lead, B2B software", "icon": "columns" },
+    { "sample": true, "quote": "Listing our event took a few minutes, and the front-page boost brought in visitors we wouldn't have reached otherwise.", "name": "Name Surname", "role": "Event organiser", "icon": "flag" }
+  ]
+}

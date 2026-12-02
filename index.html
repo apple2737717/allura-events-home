@@ -64,13 +64,35 @@
     </div>
   </section>
 
-  <!-- live numbers -->
-  <section class="stat-band" aria-label="Live numbers"><div class="wrap">
-    <div><b data-stat="shows">—</b><span>upcoming trade shows</span></div>
-    <div><b data-stat="countries">—</b><span>countries</span></div>
-    <div><b data-stat="cities">—</b><span>cities</span></div>
-    <div><b data-stat="merged">—</b><span>duplicates merged</span></div>
-    <div><b data-stat="updated">Daily</b><span>refreshed every morning</span></div>
+  <!-- find shows your way -->
+  <section class="sec find" id="find"><div class="wrap">
+    <div class="find-head">
+      <div><div class="label">Find shows your way</div>
+      <h2 class="sec-title">Search by <em>industry</em>, <em>place</em> and <em>time</em>.</h2></div>
+      <p>Every show is tagged with its industry, city, country and dates. Start from any of them, then stack filters, say <b>tech shows in Paris in March</b>. <span class="find-tot"><b data-stat="shows">—</b> shows · <b data-stat="countries">—</b> countries · <b data-stat="cities">—</b> cities</span></p>
+    </div>
+    <div class="find-grid">
+      <div class="fd fd-ind">
+        <div class="fd-h"><i class="fa fa-tags"></i><div><h3>By industry</h3><small>Technology, food, automotive, energy, beauty and more</small></div></div>
+        <div class="fd-chips" id="fdCats"><span class="muted">Loading industries…</span></div>
+      </div>
+      <div class="fd fd-city">
+        <div class="fd-h"><i class="fa fa-map-marker"></i><div><h3>By city</h3><small>The busiest trade-show cities</small></div></div>
+        <ol class="fd-list" id="fdCities"></ol>
+      </div>
+      <div class="fd fd-time">
+        <div class="fd-h"><i class="fa fa-calendar"></i><div><h3>By month</h3><small>Plan a year ahead. Tap a month to see its shows.</small></div></div>
+        <div class="fd-bars" id="fdMonths"></div>
+      </div>
+      <div class="fd fd-ctry">
+        <div class="fd-h"><i class="fa fa-globe"></i><div><h3>By country</h3><small>Shows in 140+ countries</small></div></div>
+        <ol class="fd-list" id="fdCountries"></ol>
+      </div>
+    </div>
+    <div class="find-more">
+      <span><i class="fa fa-sliders"></i> Also filter by source and keyword, switch to calendar view, or save any search as an alert.</span>
+      <a class="btn btn-primary" data-app="tradeshows.html">Browse all trade shows ↗</a>
+    </div>
   </div></section>
 
   <!-- 01 explore -->
@@ -139,6 +161,29 @@
     </div>
   </div></section>
 
+  <!-- testimonials (content: data/testimonials.json) -->
+  <section class="sec light quotes" id="testimonials" hidden><div class="wrap">
+    <div class="label">What people say</div>
+    <h2 class="sec-title">Planned with <em>Allura Events</em></h2>
+    <div class="q-grid" id="qGrid"></div>
+  </div></section>
+
+  <!-- partners -->
+  <section class="sec partner-band"><div class="wrap">
+    <div class="pb-copy">
+      <div class="label">Partners</div>
+      <h2>Grow with <em>Allura Events</em>.</h2>
+      <p>We work with organisers, venues, associations and media to put the right shows in front of the right people.</p>
+      <a class="btn btn-ghost btn-lg" href="partners.html">Become a partner ↗</a>
+    </div>
+    <ul class="pb-list">
+      <li><i class="fa fa-flag"></i><b>Organisers &amp; associations</b><span>Verified listings and featured placement</span></li>
+      <li><i class="fa fa-building-o"></i><b>Venues &amp; convention centres</b><span>Your full calendar, always up to date</span></li>
+      <li><i class="fa fa-newspaper-o"></i><b>Media &amp; publications</b><span>Show calendars for your readers</span></li>
+      <li><i class="fa fa-plug"></i><b>Data &amp; ticketing</b><span>Feeds, ICS and integrations</span></li>
+    </ul>
+  </div></section>
+
   <!-- organisers -->
   <section class="org-band" id="organisers"><div class="wrap">
     <div>
@@ -172,7 +217,7 @@
     </nav>
     <nav class="ftr-col" aria-label="Company">
       <h4>Company</h4>
-      <a data-app="about.html">About</a><a data-app="careers.html">Careers</a><a data-app="contact.html">Contact</a>
+      <a data-app="about.html">About</a><a href="partners.html">Partners</a><a data-app="careers.html">Careers</a><a data-app="contact.html">Contact</a>
     </nav>
   </div>
   <div class="ftr-bottom"><span>© <span id="yr"></span> Allura Events</span><span class="ftr-legal"><a data-app="terms.html">Terms</a><a data-app="privacy.html">Privacy</a><a href="#top">Back to top ↑</a></span></div>
