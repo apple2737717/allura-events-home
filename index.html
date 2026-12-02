@@ -18,7 +18,7 @@
 <header class="hdr" id="hdr"><div class="wrap">
   <a class="logo" href="#top" aria-label="Allura Events"><img src="assets/brand/allura-events-logo-light.png" alt="Allura Events"></a>
   <nav class="hdr-nav" id="hdrNav">
-    <a href="#tour">Tour</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#organisers">Organisers</a>
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#organisers">Organisers</a>
   </nav>
   <div class="hdr-right">
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa fa-bars"></i></button>
@@ -27,27 +27,29 @@
 </div></header>
 
 <main id="top">
-  <!-- hero: search-first, live ticket stack (no full-bleed photo) -->
-  <section class="hero2">
-    <div class="hero2-glow" aria-hidden="true"></div>
-    <div class="wrap hero2-grid">
-      <div class="hero2-copy">
-        <span class="live-pill"><i></i>Live · <b data-stat="shows">18,000+</b> shows · updated <b data-stat="updated">today</b></span>
-        <h1>Every event worth going to, <em>one search away.</em></h1>
-        <p class="hero-sub">Concerts, nights out and trade shows worldwide, collected every morning, de-duplicated, and searchable by city, date and industry.</p>
-        <form class="h-search" id="hSearch" role="search">
-          <label class="h-field"><i class="fa fa-search"></i><input name="q" placeholder="Industry, show or keyword" autocomplete="off"></label>
-          <label class="h-field"><i class="fa fa-map-marker"></i><input name="city" placeholder="Any city" autocomplete="off"></label>
-          <label class="h-field h-when"><i class="fa fa-calendar-o"></i><select name="month" id="hMonth"><option value="">Any month</option></select></label>
-          <button class="btn btn-primary" type="submit">Search ↗</button>
-        </form>
-        <div class="h-quick"><span>Popular:</span><a data-app="tradeshows.html?q=technology">Technology</a><a data-app="tradeshows.html?q=food">Food</a><a data-app="tradeshows.html?q=medical">Medical</a><a data-app="tradeshows.html?view=calendar">This month's calendar</a></div>
-      </div>
-      <div class="tix" id="tix" aria-label="Next trade shows">
-        <div class="tix-card"><div class="muted">Loading the next shows…</div></div>
-      </div>
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide is-active" style="background-image:url(assets/media/hero-street.webp)"></div>
+      <div class="hero-slide" style="background-image:url(assets/media/slide-skyline.webp)"></div>
+      <div class="hero-slide" style="background-image:url(assets/media/slide-capital.webp)"></div>
     </div>
-    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Allura Events</div>
+        <h1>Every event worth going to. <em>One place.</em></h1>
+        <p class="hero-sub">Concerts, nights out and <b data-stat="shows">thousands of</b> trade shows worldwide, collected every morning, de-duplicated, and searchable by city, date and industry.</p>
+        <div class="ctas"><a class="btn btn-primary btn-lg" data-app="">Start exploring ↗</a><a class="btn btn-ghost btn-lg" data-app="tradeshows.html">Browse trade shows</a></div>
+      </div>
+      <ul class="hero-strip">
+        <li class="is-active"><a data-app=""><span class="n">01</span><strong>Explore events</strong></a></li>
+        <li><a data-app="tradeshows.html?view=calendar"><span class="n">02</span><strong>Trade show calendar</strong></a></li>
+        <li><a data-app="alerts.html"><span class="n">03</span><strong>Personal alerts</strong></a></li>
+        <li><a data-app="compare.html"><span class="n">04</span><strong>Compare shows</strong></a></li>
+        <li><a data-app="pricing.html"><span class="n">05</span><strong>For organisers</strong></a></li>
+      </ul>
+    </div>
   </section>
 
   <!-- live numbers -->
@@ -57,28 +59,6 @@
     <div><b data-stat="cities">—</b><span>cities</span></div>
     <div><b data-stat="merged">—</b><span>duplicates merged</span></div>
     <div><b data-stat="updated">Daily</b><span>refreshed every morning</span></div>
-  </div></section>
-
-  <!-- photo tour: the five things you can do, with the rotating images -->
-  <section class="sec tour" id="tour"><div class="wrap">
-    <div class="label">Inside Allura Events</div>
-    <h2 class="sec-title">Five ways to find <em>your next event</em></h2>
-    <div class="tour-grid">
-      <ol class="tour-tabs" id="tourTabs">
-        <li class="is-active"><button type="button"><span class="n">01</span><span class="t"><strong>Explore events</strong><small>See what's on today, this weekend or this month in any city.</small></span></button></li>
-        <li><button type="button"><span class="n">02</span><span class="t"><strong>Trade show calendar</strong><small>Every show on one month view, filtered by industry and country.</small></span></button></li>
-        <li><button type="button"><span class="n">03</span><span class="t"><strong>Personal alerts</strong><small>Get told the morning a matching show is announced.</small></span></button></li>
-        <li><button type="button"><span class="n">04</span><span class="t"><strong>Compare shows</strong><small>Two expos side by side: dates, venue, industries, organiser.</small></span></button></li>
-        <li><button type="button"><span class="n">05</span><span class="t"><strong>For organisers</strong><small>List free, sell tickets and boost your event to the front page.</small></span></button></li>
-      </ol>
-      <div class="tour-media">
-        <div class="tour-slide is-active" style="background-image:url(assets/media/hero-street.webp)"></div>
-        <div class="tour-slide" style="background-image:url(assets/media/slide-skyline.webp)"></div>
-        <div class="tour-slide" style="background-image:url(assets/media/slide-capital.webp)"></div>
-        <div class="tour-cap"><span class="tour-num" id="tourNum">01 / 05</span><a class="btn btn-primary" id="tourGo" data-app="">Open Explore ↗</a></div>
-        <div class="tour-bar"><i id="tourBar"></i></div>
-      </div>
-    </div>
   </div></section>
 
   <!-- 01 explore -->
