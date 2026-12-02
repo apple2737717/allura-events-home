@@ -20,7 +20,7 @@
 
   // hero: 5 story slides; photo, copy, proof card and dock tab move together
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 7000;
-  const photos = $$('.hx-photo'), copies = $$('.hx-copy'), tabs = $$('#hxDock li'), dock = $('#hxDock'), card = $('#hxCard');
+  const photos = $$('.hv-photo'), copies = $$('.hv-copy'), tabs = $$('#hxDock li'), dock = $('#hxDock'), card = $('#hxCard');
   let cur = 0, timer, CARDS = [];
   const go = (k, user) => {
     cur = k;
