@@ -51,7 +51,11 @@ em{font-style:normal;color:var(--accent)}
 .hero-slides{position:absolute;inset:0}
 .hero-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s var(--ease)}
 .hero-slide.is-active{opacity:1;transform:scale(1)}
-.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.78) 34%,rgba(0,0,0,.35) 68%,rgba(0,0,0,.2) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,transparent 60%,rgba(0,0,0,.85) 100%)}
+/* photos whose bright stage is mid-frame: zoom from the left edge so the stage sits on the right, behind the feature panel */
+.hero-slide.shift{transform-origin:0 50%;transform:scale(1.7)}
+.hero-slide.shift.is-active{transform:scale(1.6)}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.32) 40%,rgba(0,0,0,.08) 72%,transparent 100%),linear-gradient(180deg,rgba(0,0,0,.3) 0%,transparent 22%,transparent 62%,rgba(0,0,0,.6) 100%)}
+.hero h1,.hero-sub,.hero .eyebrow{text-shadow:0 1px 18px rgba(0,0,0,.35)}
 .hero-inner{position:relative;z-index:2;min-height:100vh;min-height:100svh;padding-top:calc(70px + clamp(70px,12vh,140px));padding-bottom:56px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .hero-copy{max-width:860px}
 .hero h1{font-size:clamp(44px,6.2vw,108px);line-height:1;letter-spacing:-.045em;margin-top:clamp(16px,3vh,26px)}
@@ -229,6 +233,8 @@ em{font-style:normal;color:var(--accent)}
   .hdr-right{justify-self:end}
   .burger{display:block}
   .hero-top{grid-template-columns:minmax(0,1fr)}
+  .hero-slide.shift{transform-origin:50% 50%;transform:scale(1.08)}
+  .hero-slide.shift.is-active{transform:scale(1)}
   .fp{display:none}
   .hero-strip{grid-template-columns:1fr 1fr}
   .hero-strip li+li{border-left:0}
@@ -244,7 +250,7 @@ em{font-style:normal;color:var(--accent)}
 @media (max-width:620px){
   .hdr-cta{padding:8px 14px;font-size:14px}
   .ftr-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
-  .hero-scrim{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.75) 50%,rgba(0,0,0,.92) 100%)}
+  .hero-scrim{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.8) 100%)}
   .stat-band .wrap{grid-template-columns:1fr 1fr}
   .stat-band .wrap>div{border-left:0;padding-left:0}
   .mini-cal{padding:14px}.mc-grid{gap:4px}.mc-grid a{padding:3px 4px;border-radius:7px}.mc-grid em{font-size:10px}.mc-grid small{font-size:11px}

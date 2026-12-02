@@ -1,0 +1,6 @@
+Hero photos (free Unsplash licence, https://unsplash.com/license):
+hero-auditorium: unsplash.com/photos/cQVFKyHFB5Y
+hero-audience: unsplash.com/photos/F2KRf_QfCqw
+hero-screen: unsplash.com/photos/_jF7z19MhTs
+hero-hall: unsplash.com/photos/dRUgA2YkU_k
+hero-theatre: unsplash.com/photos/VMJU6ZouctY
