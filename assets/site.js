@@ -61,21 +61,22 @@
     const cmpRow = (label, f) => `<tr><td>${label}</td>${c.map((e) => `<td title="${esc(f(e))}">${esc(f(e))}</td>`).join('')}</tr>`;
     const fd = (s) => { const t = new Date(s + 'T00:00:00'); return `${MON[t.getMonth()]} ${t.getDate()}`; };
     FEAT = [
-      { body: d.next.slice(0, 3).map(row).join(''),
+      { body: d.next.slice(0, 4).map(row).join(''),
         how: 'Every upcoming show in one list, sorted by date. Filter by city, country, industry or month, and save the ones you plan to visit.',
         stats: [[fmt(d.shows), 'upcoming shows'], [fmt(d.countries), 'countries'], [fmt(d.cities), 'cities']] },
       { body: cal,
         how: 'Darker days have more shows starting. Click a day to see them, or subscribe to the calendar feed.',
         stats: [[fmt(ctotal), `starting in ${MON[cm - 1]}`], [`${MON[cm - 1]} ${topDay}`, `busiest day (${per[topDay] || 0})`], ['.ics', 'calendar feed']] },
       { body: `<div class="fv-rule"><span>Industry: <b>${esc(d.alert.label)}</b></span><span>Where: <b>Anywhere</b></span><span>Notify: <b>Each morning</b></span></div>
-          <div class="fv-note"><i class="fa fa-bell"></i><div><b>${fmt(d.alert.matches)} upcoming shows match this alert</b><small>New matches appear in your bell, and as browser notifications if you turn them on.</small></div></div>`,
+          <div class="fv-note"><i class="fa fa-bell"></i><div><b>${fmt(d.alert.matches)} upcoming shows match this alert</b><small>New matches appear in your bell, and as browser notifications if you turn them on.</small></div></div>
+          <ol class="fv-flow"><li><b>Pick</b>industries, places, keywords</li><li><b>Scan</b>every morning</li><li><b>Notify</b>bell + browser</li></ol>`,
         how: 'Save the industries, places and keywords you care about. Each morning\'s scan checks new listings against your alerts.',
         stats: [[fmt(d.alert.matches), `${esc(d.alert.label)} matches`], ['Daily', 'scan, every morning'], [fmt(d.shows), 'shows checked']] },
       { body: `<table class="fv-cmp"><tr><th></th>${c.map((e) => `<th title="${esc(nice(e.name))}">${esc(nice(e.name))}</th>`).join('')}</tr>
           ${cmpRow('Dates', (e) => `${fd(e.start)} – ${fd(e.end)}`)}${cmpRow('Length', (e) => dlen(e) + (dlen(e) > 1 ? ' days' : ' day'))}${cmpRow('City', (e) => e.city || '')}${cmpRow('Country', (e) => e.country || '')}${cmpRow('Venue', (e) => e.venue || '')}</table>`,
         how: 'Pick two shows and line them up: dates, length, venue, industries, organiser, and every site that lists them.',
         stats: [['2', 'shows side by side'], [fmt(d.merged), 'duplicates merged'], ['3', 'listing sources']] },
-      { body: `<ol class="fv-steps"><li>List your event<small>Free</small></li><li>Sell tickets<small>$1 per attendee</small></li><li>Boost to the front page<small>Business plan</small></li></ol>`,
+      { body: `<ol class="fv-steps"><li>List your event<small>Free</small></li><li>Sell tickets<small>$1 per attendee</small></li><li>Boost to the front page<small>Business plan</small></li><li>See views and sales<small>Organiser analytics</small></li></ol>`,
         how: 'Hosting a show? Publish it free, sell tickets, and reach people already browsing events in your city.',
         stats: [['$0', 'to list an event'], ['$1', 'flat attendee fee'], [fmt(d.cities), 'cities covered']] },
     ];
