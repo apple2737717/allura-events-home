@@ -1,19 +1,19 @@
-# Allura Events — product homepage
+# Allura Events website
 
-A standalone one-page website that introduces Allura Events (the event-discovery app in `../allura-events-v2`).
-Every "Explore / Trade shows / Pricing / Create event" button links into the app.
+Static website for Allura Events: tradeshow strategy and planning, custom booth design and builds,
+live and hybrid events, interactive experiences and event activations.
 
 ## Run locally
 ```
-npx -y http-server@14.1.1 . -p 5182 -c-1
+npx -y http-server@14.1.1 . -p 5184 -c-1
 ```
-Then open http://localhost:5182. The app runs separately on http://localhost:5181.
+Then open http://localhost:5184.
 
-## Settings
-* **App address:** `assets/config.js` → `window.ALLURA_APP_URL`. Change it when the app is deployed.
-* **Live numbers:** `data/home-data.json` (about 2 KB) is written by the daily trade-show scan
-  (`../tradeshow-scanner`, setting `landingDataDir`). It holds the counts, this month's calendar
-  heat-map, the alert and compare examples, and the next shows.
+## Pages
+* `index.html`: home page (hero slideshow, case studies, services, contact)
+* `services.html` and `services/`: the five service sections
+* `case-studies.html` and `case-study-*.html`: case studies
+* `tools.html` and `tools/`: free trade show calculators and generators
+* `blog.html` and `blog/`: guides
 
-## Files
-`index.html` · `assets/site.css` · `assets/site.js` · `assets/config.js` · `assets/brand/` · `assets/media/` · `data/`
+Shared styles and scripts: `site.css`, `menu.css`, `site.js`, `menu.js`. Photos are in `media/` and `blog/`.

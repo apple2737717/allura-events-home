@@ -1,0 +1,213 @@
+/* Navbar dropdowns (see menu.js): a compact list under the link, above the fixed header. */
+.menu-caret {
+  display: inline-block; margin-left: 4px; font-size: 11px; line-height: 1;
+  transition: transform .5s cubic-bezier(.19, 1, .22, 1);
+}
+[data-menu].menu-open .menu-caret { transform: rotate(45deg); }
+[data-menu].menu-open::after { transform: scaleX(1) !important; transform-origin: left !important; }
+
+.dropdown {
+  position: fixed; z-index: 30; /* above the header (20) so the pointer never crosses it */
+  padding-top: 10px;            /* invisible bridge between the link and the list */
+  min-width: 240px; font-family: "Outfit", system-ui, sans-serif;
+  visibility: hidden; opacity: 0; transform: translateY(-6px);
+  transition: opacity .25s, transform .4s cubic-bezier(.19, 1, .22, 1), visibility 0s .4s;
+}
+.dropdown.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .4s cubic-bezier(.19, 1, .22, 1), visibility 0s; }
+.dropdown ul, .dropdown .dropdown-all { background: #272727; color: #fff; }
+.dropdown ul {
+  list-style: none; padding: 8px; border: 1px solid rgba(255,255,255,.12); border-bottom: 0; border-radius: 12px 12px 0 0;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+.dropdown li a {
+  display: block; padding: 9px 12px; border-radius: 8px; font-size: 14.5px; letter-spacing: -.01em; white-space: nowrap;
+  transition: background .2s, padding .3s cubic-bezier(.19, 1, .22, 1);
+}
+.dropdown li a small { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(255,255,255,.55); }   /* optional detail line (services) */
+.dropdown li a:hover, .dropdown li a:focus-visible { background: rgba(255,255,255,.1); padding-left: 16px; outline: none; }
+.dropdown .dropdown-all {
+  display: flex; justify-content: space-between; gap: 16px; padding: 13px 20px; font-size: 14px;
+  border: 1px solid rgba(255,255,255,.12); border-top: 1px solid rgba(255,255,255,.12); border-radius: 0 0 12px 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35); transition: background .2s;
+}
+.dropdown .dropdown-all span { transition: transform .4s cubic-bezier(.19, 1, .22, 1); }
+.dropdown .dropdown-all:hover { background: #393939; }
+.dropdown .dropdown-all:hover span { transform: translateX(4px); }
+@media (max-width: 720px) { .dropdown { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dropdown { transition: none; } }
+
+/* Allura Events logo, top left on every page. It sits outside the header (which uses mix-blend-mode)
+   so its colours stay true; menu.js swaps to the white-wordmark version over dark sections. */
+.site-logo { position: fixed; top: 16px; left: var(--edge, 24px); z-index: 21; display: block; height: 38px; }
+.site-logo img { display: block; height: 100%; width: auto; }
+.site-logo .on-dark, .site-logo.on-dark-bg .on-light { display: none; }
+.site-logo.on-dark-bg .on-dark { display: block; }
+@media (max-width: 720px) { .site-logo { height: 30px; top: 20px; } }
+
+/* Navbar: a dark frosted bar instead of the colour-inverting blend, so the links read clearly over photos,
+   dark sections and light sections alike. Larger text and full-white links for visibility. */
+body > header, body > header.site {
+  mix-blend-mode: normal; min-height: 70px; padding-top: 0; padding-bottom: 0;
+  background: rgba(16,16,16,.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; font-size: 15px;
+}
+body > header nav { gap: 26px; }
+body > header nav a { opacity: 1; color: rgba(255,255,255,.88); letter-spacing: -.005em; transition: color .2s; }
+body > header nav a:hover, body > header nav a.active, body > header nav a.menu-open { color: #fff; }
+body > header .cta {
+  padding: 9px 18px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+  transition: background .25s, color .25s, border-color .25s;
+}
+body > header .cta::after { display: none; }
+body > header .cta:hover { background: #fff; color: #000; border-color: #fff; }
+@media (max-width: 1000px) { body > header nav { gap: 16px; } body > header { font-size: 14px; } }
+
+/* ---------- Footer (every page) ----------
+   Logo + "Let's talk" on top, four columns (about, services, company, contact + LinkedIn), slim bottom bar. */
+footer.site-foot {
+  padding: clamp(56px, 9vh, 96px) var(--gutter, 24px) 28px; overflow: visible;
+  background: #272727; color: #fff; border-top: 1px solid rgba(255,255,255,.1);
+}
+.site-foot .foot-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding-bottom: clamp(28px, 5vh, 44px); border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.site-foot .foot-brand img { display: block; height: 44px; width: auto; }
+.site-foot .foot-cta {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px;
+  background: #fff; color: #000; font-size: 16px; transition: transform .5s cubic-bezier(.19, 1, .22, 1);
+}
+.site-foot .foot-cta:hover { transform: scale(1.04); }
+.site-foot .foot-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 32px clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vh, 48px) 0 clamp(40px, 6vh, 64px);
+}
+.site-foot h4 { margin: 0 0 14px; font-size: 12.5px; font-weight: 400; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.5); }
+.site-foot .foot-about p { margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.72); }
+.site-foot nav a, .site-foot .foot-contact a { display: block; padding: 5px 0; font-size: 15px; color: rgba(255,255,255,.85); transition: color .2s; }
+.site-foot nav a:hover, .site-foot .foot-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.site-foot .foot-social { display: inline-flex !important; align-items: center; gap: 10px; margin-top: 6px; }
+.site-foot .foot-social:hover { text-decoration: none !important; }
+.site-foot .foot-social svg { flex: none; }
+.site-foot .foot-bar {
+  display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap;
+  padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13.5px; color: rgba(255,255,255,.5);
+}
+.site-foot .foot-bar a { color: rgba(255,255,255,.7); transition: color .2s; }
+.site-foot .foot-bar a:hover { color: #fff; }
+@media (max-width: 860px) { .site-foot .foot-grid { grid-template-columns: 1fr 1fr; } .site-foot .foot-about { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .site-foot .foot-grid { grid-template-columns: 1fr; } .site-foot .foot-brand img { height: 36px; } }
+
+/* ---------- Inner-page hero (services, tools, blog) ----------
+   Same language as the home hero: an Allura Global photo under a dark scrim, the "— ALLURA EVENTS" eyebrow,
+   a large headline and a short intro, all anchored to the lower left. The page sets --hero-img. */
+.page-hero.photo, .blog-hero.photo {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(76vh, 760px); display: flex; flex-direction: column; justify-content: flex-end;
+  padding: calc(70px + clamp(48px, 10vh, 120px)) var(--gutter, 24px) clamp(40px, 7vh, 72px);
+  background: #171717 var(--hero-img) center 45% / cover no-repeat;
+}
+.page-hero.photo::before, .blog-hero.photo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.7) 40%, rgba(0,0,0,.3) 75%, rgba(0,0,0,.2) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);
+}
+.page-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: clamp(18px, 3vh, 28px);
+  font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: rgba(255,255,255,.75);
+}
+.page-eyebrow::before { content: ""; width: 36px; height: 1px; background: #f2884b; }
+.page-hero.photo h1, .blog-hero.photo h1 {
+  max-width: 14ch; font-size: clamp(44px, 6vw, 104px); font-weight: 400; line-height: 1; letter-spacing: -.04em;
+}
+.page-hero.photo .sub, .blog-hero.photo .sub {
+  margin-top: clamp(18px, 3vh, 28px); display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px var(--gutter, 24px); flex-wrap: wrap; color: rgba(255,255,255,.8);
+}
+.page-hero.photo .sub p, .blog-hero.photo .sub p { max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
+/* every hero starts its content at the same height (matches the home page): label, then heading, then intro */
+.page-hero.photo, .blog-hero.photo {
+  min-height: min(56vh, 540px); justify-content: flex-start;
+  padding-top: calc(70px + clamp(80px, 12vh, 140px));
+}
+@media (max-width: 720px) {
+  .page-hero.photo, .blog-hero.photo { min-height: 0; padding-top: calc(70px + 72px); }
+  .page-hero.photo::before, .blog-hero.photo::before { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.92) 100%); }
+}
+
+/* ---------- Brand accent ----------
+   Numbers and arrows in the Allura Events logo orange on every page, matching the case study pages. */
+:root { --brand-orange: #f2884b; }
+.arr, .menu-caret, .dropdown .dropdown-all span,
+.hero-strip .n, .svc-group .num, .svc-group h3 .go, .services-all span, .works-heading a span,
+.svc .n, .svc .go, .group-head .num,
+.sv-row .n, .sv-row .go, .sv-step small, .sv-others small, .sv-others em,
+.faq summary::after { color: var(--brand-orange) !important; }
+.svc .n, .group-head .num, .sv-row .n, .sv-others small, .svc-group .num { opacity: 1 !important; }
+.hero-strip li.is-active .n { color: var(--brand-orange) !important; }
+.sv-row .go, .sv-others em { opacity: .85; }
+.sv-card .big { -webkit-text-stroke-color: var(--brand-orange) !important; }
+.sv-signals .tick { background: var(--brand-orange) !important; color: #000 !important; }
+.formula { border-left-color: var(--brand-orange) !important; }
+
+/* ---------- Light sections ----------
+   Add "tone-light" to any section to switch it to the warm off-white, so pages alternate dark / light.
+   Local tokens flip the shared colours; the rules below cover components that hard-code white. */
+.tone-light { background: #f2f0ec; color: #0b0b0b; --fg: #0b0b0b; --muted: rgba(11,11,11,.72); }
+.tone-light .sec-label, .tone-light .page-eyebrow { color: rgba(11,11,11,.6); }
+/* FAQ lists */
+.tone-light .faq details { border-color: rgba(11,11,11,.14); }
+/* long-form tool / hub content, shown as a full-width band even though the text column is narrow */
+.tool-content.tone-light {
+  margin-top: clamp(64px, 10vh, 120px); padding-bottom: clamp(64px, 10vh, 120px);
+  box-shadow: 0 0 0 100vmax #f2f0ec; clip-path: inset(0 -100vmax);
+}
+.tool-content.tone-light p, .tool-content.tone-light li, .tool-content.tone-light td { color: rgba(11,11,11,.78); }
+.tool-content.tone-light strong, .tool-content.tone-light th { color: #0b0b0b; }
+.tool-content.tone-light a { border-bottom-color: rgba(11,11,11,.35); }
+.tool-content.tone-light code { background: rgba(11,11,11,.07); }
+.tool-content.tone-light th, .tool-content.tone-light td { border-bottom-color: rgba(11,11,11,.14); }
+.tone-light .formula { border-left-color: #0b0b0b; background: rgba(11,11,11,.05); color: #0b0b0b; }
+/* service detail pages: FAQ and other services */
+.tone-light .sv-faq .faq p { color: rgba(11,11,11,.75); }
+.tone-light .sv-faq .aside a { color: #0b0b0b; }
+.tone-light .sv-others a { border-top-color: rgba(11,11,11,.14); }
+.tone-light .sv-others li:last-child a { border-bottom-color: rgba(11,11,11,.14); }
+.tone-light .sv-others span { color: rgba(11,11,11,.65); }
+/* closing "Let's talk" band on light: dark button */
+.cta-band.tone-light a.button { background: #0b0b0b; color: #fff; }
+/* navbar spans the window with edge spacing; page content sits in the centred column (--gutter) */
+body > header, body > header.site { padding-left: var(--edge, 24px); padding-right: var(--edge, 24px); }
+
+/* ---------- Colour usage, matched to Allura Events ----------
+   Same base palette (#171717 / #272727 / #f2f0ec); orange used more boldly:
+   main buttons filled orange, a dark / orange / grey card trio, and orange-tinted badges. */
+
+/* main call-to-action buttons: filled orange with dark text (navbar and footer buttons stay white/outlined) */
+body .btn-primary, body .pill-btn, body .blog-cta-btn,
+body .cta-band a.button, body .cta-band.tone-light a.button,
+body .case.wide .case-link, body .case-next .go,
+body #contact .contact button[type="submit"] {
+  background: #f2884b; color: #111;
+  transition: background .25s, transform .6s cubic-bezier(.19, 1, .22, 1);
+}
+body .btn-primary:hover, body .pill-btn:hover, body .blog-cta-btn:hover,
+body .cta-band a.button:hover, body .case.wide .case-link:hover, body .case-next:hover .go,
+body #contact .contact button[type="submit"]:hover { background: #ff9a60; }
+
+/* service pages, "Outcomes": the dark / orange / grey card trio */
+body .sv-cards .sv-card { border: 0; }
+body .sv-cards .sv-card:nth-child(3n+1) { background: #272727; color: #fff; }
+body .sv-cards .sv-card:nth-child(3n+2) { background: #f2884b; color: #17121e; }
+body .sv-cards .sv-card:nth-child(3n+3) { background: #dedfe1; color: #17171b; }
+body .sv-cards .sv-card:nth-child(3n+2) .big, body .sv-cards .sv-card:nth-child(3n+3) .big { color: transparent; -webkit-text-stroke: 1px rgba(0,0,0,.45) !important; }   /* beats the orange number outline above */
+body .sv-cards .sv-card:hover { border-color: transparent; filter: brightness(1.04); }
+
+/* category labels as orange-tinted badges (tool cards, case study cards) */
+body .tool-card small, body .case-type {
+  align-self: flex-start; display: inline-block; padding: 4px 10px; border-radius: 999px; opacity: 1;
+  font-size: 11px; letter-spacing: .08em; background: rgba(242,136,75,.16); color: #f2884b;
+}
+body .tone-light .tool-card small, body .tone-light .case-type { background: rgba(224,90,23,.1); color: #e05a17; }

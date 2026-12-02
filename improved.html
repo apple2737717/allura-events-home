@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allura Events — Creative, content &amp; performance</title>
+<meta name="description" content="Strategy, creative, content and performance marketing. Allura Events connects your brand story to the channels that help your business grow.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="menu.css?v=10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --muted: rgba(255,255,255,.55);
+    --light-bg: #f2f0ec;
+    --light-fg: #0b0b0b;
+    --accent: #c9a7ff;
+    --gutter: clamp(16px, 2.2vw, 32px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: "Outfit", system-ui, sans-serif; font-weight: 400;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 18px var(--gutter); font-size: 13px; mix-blend-mode: difference;
+  }
+  header nav { display: flex; gap: 14px; }
+  header nav a { opacity: .9; }
+  header nav a.active { text-decoration: underline; text-underline-offset: 3px; }
+  header .cta { justify-self: end; }
+  header .mini-logo { opacity: 0; font-weight: 500; letter-spacing: -.02em; }
+  @media (max-width: 720px) { header nav { display: none; } header { grid-template-columns: 1fr 1fr; } }
+  header nav a, header .cta { position: relative; }
+  header nav a::after, header .cta::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.19, 1, .22, 1);
+  }
+  header nav a:hover::after, header .cta:hover::after { transform: scaleX(1); transform-origin: left; }
+  header nav a.active { text-decoration: none; }
+  header nav a.active::after { transform: scaleX(1); }
+
+  /* ---------- Contact ---------- */
+  .contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 120px); align-items: start; }
+  .contact h2 { font-size: clamp(56px, 10vw, 180px); font-weight: 400; letter-spacing: -.05em; line-height: .88; }
+  .contact h2 .mask { display: block; overflow: hidden; padding-bottom: .06em; }
+  .contact h2 .mask > span { display: block; }
+  .contact .lead { margin-top: 28px; max-width: 36ch; font-size: 17px; line-height: 1.4; color: var(--muted); }
+  .contact .mail { display: inline-block; margin-top: 28px; font-size: clamp(20px, 2vw, 30px); letter-spacing: -.02em; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 4px; }
+  .contact form { display: grid; gap: 22px; }
+  .contact label { display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
+  .contact input, .contact textarea {
+    font: inherit; font-size: 18px; color: var(--fg); background: transparent;
+    border: 0; border-bottom: 1px solid rgba(255,255,255,.25); padding: 8px 0 12px; outline: none; transition: border-color .3s;
+  }
+  .contact textarea { resize: vertical; min-height: 96px; }
+  .contact input:focus, .contact textarea:focus { border-color: #fff; }
+  .contact fieldset { border: 0; display: grid; gap: 10px; }
+  .contact legend { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span {
+    display: inline-block; padding: 9px 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+    font-size: 14px; color: var(--fg); cursor: pointer; transition: background .3s, color .3s, border-color .3s;
+  }
+  .chips input:checked + span { background: #fff; color: #000; border-color: #fff; }
+  .chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+  .contact button[type="submit"] {
+    justify-self: start; font: inherit; font-size: 16px; cursor: pointer;
+    padding: 16px 28px; border-radius: 999px; border: 0; background: #fff; color: #000;
+    transition: transform .6s cubic-bezier(.19, 1, .22, 1);
+  }
+  .contact button[type="submit"]:hover { transform: scale(1.05); }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+
+  /* ---------- Hero ---------- */
+  /* Hero sizes to its content: wordmark, proof + stats + CTAs, then the footer line */
+  .hero { position: relative; overflow: hidden; }
+  .hero-inner {
+    position: relative; padding: 0 var(--gutter);
+    display: flex; flex-direction: column; gap: clamp(28px, 5vh, 56px);
+    visibility: hidden;
+  }
+
+  /* social proof · at-a-glance stats · contact */
+  .hero-mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 72px); align-items: end; }
+  .proof-label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .proof-names { list-style: none; display: grid; grid-template-columns: repeat(3, max-content); gap: 8px 28px; margin-top: 12px; font-size: clamp(16px, 1.4vw, 20px); letter-spacing: -.01em; }
+  .proof-names li { opacity: .85; }
+  @media (max-width: 520px) { .proof-names { grid-template-columns: repeat(2, max-content); } }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn-primary, .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-size: 15px;
+    transition: transform .6s cubic-bezier(.19, 1, .22, 1), background .3s, color .3s;
+  }
+  .btn-primary { background: #fff; color: #000; }
+  .btn-primary:hover { transform: scale(1.04); }
+  .btn-secondary { border: 1px solid rgba(255,255,255,.35); }
+  .btn-secondary:hover { background: #fff; color: #000; }
+  .hero-stats { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.2); }
+  .hero-stats li { padding: 16px 16px 0 0; }
+  .hero-stats li + li { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.2); }
+  .hero-stats strong { display: block; font-size: clamp(34px, 4vw, 60px); font-weight: 400; letter-spacing: -.04em; line-height: 1; }
+  .hero-stats span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  @media (max-width: 900px) {
+    .hero-mid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+    .hero-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
+  .logo {
+    margin-top: 56px; display: flex; gap: .22em; width: max-content; align-self: flex-start;
+    font-size: 11vw; line-height: .9; letter-spacing: -.045em; font-weight: 400;
+    white-space: nowrap; user-select: none;
+  }
+  .logo .word { display: flex; }
+  .logo .mask { display: inline-block; overflow: hidden; padding-bottom: .06em; }
+  .logo .letter { display: inline-block; will-change: transform; }
+  .logo sup { font-size: .12em; vertical-align: top; position: relative; top: .6em; margin-left: .1em; }
+  .hero-foot {
+    display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: var(--gutter);
+    font-size: 14px; line-height: 1.25; padding-bottom: var(--gutter);
+  }
+  .scroll-cue {
+    justify-self: end; align-self: end; display: inline-flex; align-items: center; gap: 12px;
+    font: inherit; font-size: 14px; color: inherit; background: none; border: 0; cursor: pointer;
+    transition: opacity .5s, transform .6s cubic-bezier(.19, 1, .22, 1);
+  }
+  .scroll-cue .ring {
+    position: relative; width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.45); display: grid; place-items: center; font-size: 18px;
+    transition: background .4s, color .4s, border-color .4s;
+  }
+  .scroll-cue .ring i { font-style: normal; animation: cue-drop 1.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+  @keyframes cue-drop {
+    0% { transform: translateY(-160%); }
+    35%, 65% { transform: translateY(0); }
+    100% { transform: translateY(160%); }
+  }
+  .scroll-cue:hover .ring { background: #fff; color: #000; border-color: #fff; }
+  .scroll-cue.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue .ring i { animation: none; } }
+  @media (max-width: 720px) {
+    .hero-foot { grid-template-columns: 1fr 1fr; }
+    .hero-foot .spacer { display: none; }
+    .scroll-cue { grid-column: 1 / -1; justify-self: start; }
+  }
+
+  /* Generated "footage": layered moving gradients so the page ships with no third-party media */
+  .footage { position: absolute; inset: 0; overflow: hidden; background: #120a1f; }
+  .footage i {
+    position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+    filter: blur(60px); opacity: .85; mix-blend-mode: screen;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .footage i:nth-child(1) { background: #6b2cff; left: -10%; top: -20%; }
+  .footage i:nth-child(2) { background: #ff5a7a; right: -15%; top: 10%; animation-duration: 18s; animation-delay: -4s; }
+  .footage i:nth-child(3) { background: #ffb547; left: 20%; bottom: -35%; animation-duration: 22s; animation-delay: -9s; }
+  .footage i:nth-child(4) { background: #18d1c5; right: 10%; bottom: -20%; animation-duration: 16s; animation-delay: -2s; opacity: .55; }
+  .footage::after {
+    content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(12vw,-8vh) scale(1.25); }
+    100% { transform: translate(-8vw,10vh) scale(.9); }
+  }
+
+  /* ---------- Quote ---------- */
+  .quote { padding: clamp(90px, 16vh, 200px) var(--gutter); background: var(--light-bg); color: var(--light-fg); }
+  .quote figure { max-width: 1100px; margin: 0 auto; }
+  .quote-eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .55; margin-bottom: 28px; }
+  .quote blockquote { font-size: clamp(30px, 4.2vw, 68px); line-height: 1.08; letter-spacing: -.035em; }
+  .quote blockquote .w { opacity: var(--o, 1); transition: opacity .15s linear; }
+  .quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: clamp(32px, 5vh, 56px); font-size: 15px; }
+  .quote .avatar { width: 52px; height: 52px; border-radius: 50%; background: #0b0b0b; color: #fff; display: grid; place-items: center; font-size: 16px; letter-spacing: .02em; }
+  .quote figcaption strong { display: block; font-weight: 500; }
+  .quote figcaption small { display: block; font-size: 14px; opacity: .6; margin-top: 2px; }
+  .quote figcaption a { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- Content sections ---------- */
+  section.pad { padding: clamp(80px, 14vh, 180px) var(--gutter); }
+  .tagline { font-size: clamp(30px, 4.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; max-width: 18ch; margin: 0 auto; text-align: center; }
+  .tagline .wmask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .tagline .wmask > span { display: inline-block; }
+
+  .light { background: var(--light-bg); color: var(--light-fg); }
+  .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; margin-bottom: 24px; }
+
+  /* ---------- Featured works + cursor hover card (FeaturedWorks / FeaturedWorksHover) ---------- */
+  .works-heading { display: flex; justify-content: space-between; align-items: flex-end; font-size: 20px; font-weight: 300; letter-spacing: -.02em; margin-bottom: 16px; }
+  .works-heading a { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .works { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .works .item { grid-column: span 6; aspect-ratio: 67 / 87; position: relative; overflow: hidden; display: block; color: #fff; }
+  .works .item:first-child { grid-column: 1 / span 12; aspect-ratio: 136 / 87.3; }
+  .works .thumbnail, .works .thumbnail .footage { position: absolute; inset: 0; }
+  .works .client {
+    position: absolute; left: 50%; bottom: min(6.944vw, 133px); transform: translateX(-50%);
+    font-size: clamp(18px, 1.8vw, 30px); font-weight: 500; letter-spacing: -.02em; white-space: nowrap; transition: opacity .5s;
+  }
+  .hover-wrap, .hover-wrap::before { position: absolute; inset: 0; }
+  .hover-wrap::before { content: ""; background: rgba(0,0,0,.486); opacity: 0; transition: opacity .3s; }
+  .hover-image {
+    position: absolute; left: 50%; top: 50%; pointer-events: none;
+    font-size: 14px; line-height: 24px; letter-spacing: -.01em;
+  }
+  .hover-image .label-mask { display: block; line-height: 100%; margin-bottom: 5px; overflow: hidden; }
+  .hover-image .label-mask span { display: inline-block; position: relative; left: 50%; white-space: nowrap; opacity: 0; transform: translate(-50%); transition: opacity .2s; }
+  .hover-image .image-wrap {
+    aspect-ratio: 303 / 389; width: clamp(180px, 18.056vw, 347px); overflow: hidden; position: relative;
+    clip-path: inset(40%); opacity: 0;
+    transition: opacity .3s, clip-path 1.2s cubic-bezier(.19, 1, .22, 1);
+  }
+  .hover-image .image-wrap.big { width: clamp(210px, 21.042vw, 404px); }
+  .hover-image .media { position: absolute; inset: 0; transform: scale(1.1); }
+  .hover-image .media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); transition: transform 1.2s cubic-bezier(.19, 1, .22, 1); }
+  /* hover card on mouse devices from 768px up (the original only enabled it from 1024px) */
+  @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+    .works .item:hover .client { opacity: 0; }
+    .hover-wrap:hover::before { opacity: 1; }
+    .hover-wrap:hover .image-wrap { clip-path: inset(0); opacity: 1; }
+    .hover-wrap:hover .media > * { transform: scale(1); }
+    .hover-wrap:hover .label-mask span { opacity: 1; transition: opacity .5s .35s; }
+  }
+  @media (max-width: 767px), (hover: none) { .hover-image { display: none; } }
+  @media (max-width: 767px) { .works .item, .works .item:first-child { grid-column: 1 / -1; aspect-ratio: 17.6 / 22.59; } }
+
+  /* ---------- Services ---------- */
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gutter); margin-bottom: clamp(48px, 9vh, 120px); flex-wrap: wrap; }
+  .services-head h2 { font-size: clamp(44px, 7vw, 120px); font-weight: 400; letter-spacing: -.045em; line-height: .9; }
+  .services-head h2 .mask { display: block; overflow: hidden; padding-bottom: .06em; }
+  .services-head h2 .mask > span { display: block; }
+  .services-head p { max-width: 34ch; font-size: 16px; line-height: 1.35; color: var(--muted); }
+  .services-head .all { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--fg); border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 3px; }
+  .services-head .all:hover { border-color: #fff; }
+
+  /* grouped index: one row per service group (number · title + summary · service tags) */
+  .svc-index { list-style: none; }
+  .svc-group {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: 64px minmax(0, 1.15fr) minmax(0, 1.6fr); gap: clamp(16px, 3vw, 48px); align-items: start;
+    padding: clamp(24px, 3.5vh, 40px) 0;
+  }
+  .svc-group::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255,255,255,.22);
+    transform: scaleX(var(--line, 1)); transform-origin: left;
+  }
+  .svc-index .svc-group:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
+  .svc-group::after {
+    content: ""; position: absolute; inset: 1px calc(var(--gutter) * -1) 0; z-index: -1; background: rgba(255,255,255,.05);
+    opacity: 0; transition: opacity .4s;
+  }
+  .svc-group .num { font-size: 14px; color: var(--muted); padding-top: .55em; }
+  .svc-group h3 { font-size: clamp(26px, 3vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+  .svc-group h3 a { display: inline-flex; gap: .3em; align-items: baseline; transition: transform .6s cubic-bezier(.19, 1, .22, 1); }
+  .svc-group h3 .go { font-size: .5em; opacity: 0; transform: translate(-6px, 4px); transition: opacity .3s, transform .6s cubic-bezier(.19, 1, .22, 1); }
+  .svc-group .summary { margin-top: 12px; max-width: 38ch; font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding-top: .35em; }
+  .svc-tags a {
+    display: inline-block; padding: 8px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+    font-size: 14px; line-height: 1.2; transition: background .3s, color .3s, border-color .3s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .svc-group:hover::after { opacity: 1; }
+    .svc-group:hover h3 a { transform: translateX(8px); }
+    .svc-group:hover h3 .go { opacity: 1; transform: none; }
+    .svc-tags a:hover { background: #fff; color: #000; border-color: #fff; }
+  }
+  @media (max-width: 860px) {
+    .svc-group { grid-template-columns: 40px minmax(0, 1fr); }
+    .svc-tags { grid-column: 2; }
+  }
+
+  .scrub-image { height: 110vh; overflow: hidden; position: relative; }
+  .scrub-image .footage { position: absolute; inset: 0; }
+  .scrub-image h3 { position: absolute; left: var(--gutter); bottom: var(--gutter); z-index: 2; font-size: clamp(28px, 4vw, 64px); font-weight: 400; letter-spacing: -.03em; }
+
+  .widgets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; perspective: 1200px; }
+  .widget {
+    background: #fff; color: #000; border-radius: 14px; padding: 22px; min-height: 260px;
+    display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 100%;
+  }
+  .widget.dark { background: #0d0d0d; color: #fff; }
+  .widget .big { font-size: clamp(44px, 5vw, 84px); letter-spacing: -.04em; line-height: .9; }
+  .widget.wide { grid-column: span 2; }
+  @media (max-width: 860px) { .widgets { grid-template-columns: 1fr 1fr; } }
+
+  .marquee { overflow: hidden; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); padding: 28px 0; }
+  .marquee ul { display: flex; gap: 72px; list-style: none; width: max-content; font-size: clamp(22px, 2.6vw, 40px); letter-spacing: -.02em; }
+
+  /* ---------- Partners bar ---------- */
+  .partners { padding: clamp(56px, 10vh, 120px) 0; overflow: hidden; }
+  .partners-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gutter); padding: 0 var(--gutter); margin-bottom: 32px; flex-wrap: wrap; }
+  .partners-head h2 { font-size: clamp(28px, 3.4vw, 54px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+  .partners-head p { font-size: 14px; opacity: .6; }
+  .partners-track { display: flex; gap: 16px; list-style: none; width: max-content; will-change: transform; }
+  .partner {
+    display: flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px;
+    background: #fff; border-radius: 999px; color: var(--light-fg);
+    transition: background .4s, color .4s;
+  }
+  .partner .logo-tile {
+    width: 76px; height: 76px; border-radius: 50%; background: #fff; flex: none;
+    display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+  }
+  .partner img { width: 88%; height: 88%; object-fit: contain; }
+  /* Wide wordmarks: scale the image and offset it so only the brand mark sits in the round tile.
+     --w = image width / crop size, --l / --t = crop offset, all as % of the tile. */
+  .partner .logo-tile.crop { position: relative; }
+  .partner .logo-tile.crop img { position: absolute; max-width: none; height: auto; width: var(--w); left: var(--l); top: var(--t); }
+  .partner .name { font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.02em; white-space: nowrap; }
+  .partner .cat { display: block; font-size: 13px; opacity: .55; letter-spacing: 0; margin-top: 2px; }
+  .partner .go { font-size: 18px; opacity: 0; transform: translate(-6px, 6px); transition: opacity .3s, transform .6s cubic-bezier(.19, 1, .22, 1); }
+  @media (hover: hover) and (pointer: fine) {
+    .partner:hover { background: #0b0b0b; color: #fff; }
+    .partner:hover .go { opacity: 1; transform: none; }
+  }
+
+  footer { padding: var(--gutter); padding-top: 18vh; overflow: hidden; }
+  footer .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4vh; flex-wrap: wrap; gap: 12px; }
+  footer .logo { margin-top: 0; }
+</style>
+<link rel="stylesheet" href="homepage.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+<header>
+  <a href="#hero" class="brand"><span class="tag">Allura Events</span><span class="mini-logo" hidden>Allura Events</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu <span aria-hidden="true">+</span></button>
+  <nav id="primaryNav" aria-label="Main navigation">
+    <a class="active" href="#hero" data-scroll>Home</a>
+    <a href="#works" data-scroll>Our approach</a>
+    <a href="services.html" data-menu="services">Services</a>
+    <a href="tools.html" data-menu="tools">Tools</a>
+    <a href="blog.html">Blog</a>
+    <a href="#contact" data-scroll>Contact</a>
+  </nav>
+  <a class="cta" href="#contact" data-scroll>Let's talk</a>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Hero: per-letter rise, stagger from the end (Hero component) -->
+  <section class="hero" id="hero">
+    <div class="hero-inner" id="heroInner">
+      <h1 class="logo" aria-label="Allura Events">Allura Events<sup>®</sup></h1>
+      <div class="hero-mid">
+        <div class="hero-proof">
+          <p class="hero-kicker">Independent thinking. Connected expertise.</p>
+          <h2 class="hero-message">Make your next<br>move <em>matter.</em></h2>
+          <p class="hero-description">Strategy, creative and media working together to turn attention into growth.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary" href="#contact" data-scroll>Start a conversation</a>
+            <a class="btn-secondary" href="services.html">Our services</a>
+          </div>
+        </div>
+        <!-- at-a-glance facts from alluraglobal.com -->
+        <ul class="hero-stats" aria-label="At a glance">
+          <li><strong data-count="4">4</strong><span>Divisions under Allura Global</span></li>
+          <li><strong data-count="8">8</strong><span>Portfolio companies &amp; partners</span></li>
+          <li><strong data-count="3">3</strong><span>Offices: Cincinnati, Lexington, Norwalk</span></li>
+          <li><strong data-count="25" data-prefix="$" data-suffix="M">$25M</strong><span>Venture fund launched in 2026</span></li>
+        </ul>
+      </div>
+      <div class="hero-foot"><p class="hero-location">Cincinnati · Lexington · Norwalk</p>
+        
+        <button class="scroll-cue" id="scrollCue" type="button"><span>Scroll to explore</span><span class="ring" aria-hidden="true"><i>↓</i></span></button>
+      </div>
+    </div>
+  </section>
+
+<section class="trust-strip" id="intro" aria-label="Client experience">          <!-- clients named on alluraglobal.com/alluramedia and /alluraprosales -->
+          <p class="proof-label">Trusted by teams at</p>
+          <ul class="proof-names">
+            <li>Procter &amp; Gamble</li><li>Michelin Guide</li><li>Hint Health</li><li>MWI Health</li><li>SFI Health</li><li>Prescryptive</li>
+          </ul>
+</section>
+
+  <!-- Partners: Allura Global portfolio companies (logos from alluraglobal.com) -->
+  <section class="partners light" id="partners">
+    <div class="partners-head">
+      <h2>Our partners</h2>
+      <p>Allura Global portfolio companies &amp; partners</p>
+    </div>
+    <ul class="partners-track" id="partnersTrack">
+      <li><a class="partner" href="https://lwgrecruiting.com/" target="_blank" rel="noopener"><span class="logo-tile"><img loading="lazy" decoding="async" src="partners/lwg.webp" alt="LWG Recruiting logo"></span><span class="name">LWG Recruiting<span class="cat">Healthcare Recruiting</span></span></a></li>
+      <li><a class="partner" href="https://www.wideopenroad.co/" target="_blank" rel="noopener"><span class="logo-tile"><img loading="lazy" decoding="async" src="partners/wide-open-road.webp" alt="Wide Open Road logo"></span><span class="name">Wide Open Road<span class="cat">Compliance &amp; Dispatch</span></span></a></li>
+      <li><a class="partner" href="https://globalempirehld.com/" target="_blank" rel="noopener"><span class="logo-tile"><img loading="lazy" decoding="async" src="partners/empire-logging.webp" alt="Empire Logging logo"></span><span class="name">Empire Logging<span class="cat">Forestry &amp; Energy Products</span></span></a></li>
+      <li><a class="partner" href="https://medellasprings.com/" target="_blank" rel="noopener"><span class="logo-tile"><img loading="lazy" decoding="async" src="partners/medella-springs.webp" alt="Medella Springs logo"></span><span class="name">Medella Springs<span class="cat">Specialty Nutraceuticals</span></span></a></li>
+      <li><a class="partner" href="https://aveholdco.com/" target="_blank" rel="noopener"><span class="logo-tile"><img loading="lazy" decoding="async" src="partners/ave-holdings.webp" alt="AVE Holdings logo"></span><span class="name">AVE Holdings<span class="cat">Mergers &amp; Acquisitions</span></span></a></li>
+      <li><a class="partner" href="https://www.medacube.com/" target="_blank" rel="noopener"><span class="logo-tile crop" style="--w:357%;--l:8.6%;--t:5.7%"><img loading="lazy" decoding="async" src="partners/medacube.png" alt="MedaCube logo"></span><span class="name">MedaCube<span class="cat">Medication Management</span></span></a></li>
+      <li><a class="partner" href="https://www.getarculus.com/" target="_blank" rel="noopener"><span class="logo-tile crop" style="--w:333%;--l:25.2%;--t:-3.8%"><img loading="lazy" decoding="async" src="partners/arculus-logo.png" alt="Arculus logo"></span><span class="name">Arculus<span class="cat">Crypto Cold Storage</span></span></a></li>
+      <li><a class="partner" href="https://gigbench.com/" target="_blank" rel="noopener"><span class="logo-tile crop" style="--w:433%;--l:-338.5%;--t:8.3%"><img loading="lazy" decoding="async" src="partners/gigbench.png" alt="gigBench logo"></span><span class="name">gigBench<span class="cat">AEC Freelance Talent</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="pad light approach" id="works" aria-labelledby="approachTitle">
+    <div class="section-heading"><div><p class="eyebrow">Built for what comes next</p><h2 id="approachTitle">Big ambition.<br>A connected team.</h2></div><p>From the first idea to the next customer, bring every part of your marketing into focus.</p></div>
+    <div class="approach-grid">
+      <a class="approach-card campaign" href="services/tradeshow-strategy-planning.html"><div class="card-art" aria-hidden="true"><span class="target-ring"></span><span class="target-ring"></span><span class="target-ring"></span><span class="target-core"></span></div><div class="card-copy"><p>Strategy &amp; performance</p><h3>Find your<br>next customer.</h3><span>Explore performance marketing</span></div></a>
+      <a class="approach-card creative" href="services/creative-production.html"><div class="card-art" aria-hidden="true"><span class="creative-word">Aa</span><span class="crop-mark top"></span><span class="crop-mark bottom"></span></div><div class="card-copy"><p>Creative &amp; production</p><h3>Give your story<br>staying power.</h3><span>Explore creative services</span></div></a>
+      <a class="approach-card web" href="services/custom-booth-design-builds.html"><div class="card-art" aria-hidden="true"><div class="browser-art"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-body"><b></b><span></span><span></span><em></em></div></div></div><div class="card-copy"><p>Web &amp; ecommerce</p><h3>Turn a visit<br>into a beginning.</h3><span>Explore web &amp; ecommerce</span></div></a>
+    </div>
+  </section>
+
+  <section class="pad" id="services">
+    <div class="services-head">
+      <h2><span class="mask"><span>Services</span></span></h2>
+      <div>
+        <p>Five teams, one growth engine: demand, content, creative, web and search working off the same numbers.</p>
+        <a class="all" href="services.html">View all services</a>
+      </div>
+    </div>
+    <!-- rendered from the shared list in menu.js (ALLURA.services) -->
+    <ol class="svc-index" id="svcIndex"></ol><noscript><p><a href="services.html">Explore all five service teams</a></p></noscript>
+  </section>
+
+  <!-- Quote: from "Expansion of Targeted Real Estate Equities" (alluraglobal.com/newsevents) -->
+  <section class="quote" id="quote">
+    <figure>
+      <p class="quote-eyebrow">In their words</p>
+      <blockquote id="quoteText">“We are very excited to grow our relationship with Marcum and Allura and look forward to the growth that will result from this reorganization.”</blockquote>
+      <figcaption>
+        <span class="avatar" aria-hidden="true">DS</span>
+        <span><strong>Daniel Steinberg</strong><small>Founder, Targeted Real Estate Equities</small></span>
+        <a href="blog.html">Read the story</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="pad" id="contact">
+    <div class="contact">
+      <div>
+        <h2><span class="mask"><span>Let's</span></span><span class="mask"><span>talk.</span></span></h2>
+        <p class="lead">Tell us where you want to grow. We'll come back within one business day with next steps.</p>
+        <a class="mail" href="mailto:hello@alluramedia.com">hello@alluramedia.com</a>
+      </div>
+      <form id="contactForm" action="mailto:hello@alluramedia.com" method="post" enctype="text/plain">
+        <label>Name (required)<input name="name" autocomplete="name" required></label>
+        <label>Email (required)<input name="email" type="email" autocomplete="email" required></label>
+        <label>Company (optional)<input name="company" autocomplete="organization"></label>
+        <fieldset>
+          <legend>I'm interested in</legend>
+          <div class="chips">
+            <label><input type="radio" name="interest" value="Marketing"><span>Marketing</span></label>
+            <label><input type="radio" name="interest" value="Website"><span>Website</span></label>
+            <label><input type="radio" name="interest" value="Both"><span>Both</span></label>
+            <label><input type="radio" name="interest" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <label>Message<textarea name="message" rows="3"></textarea></label>
+        <p class="form-note" id="emailHelp">This opens a draft in your email app. Review it there, then send when you’re ready.</p>
+        <button type="submit" aria-describedby="emailHelp">Create email draft</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="row"><a href="services.html">Explore our services</a><span>© Allura Events</span></div>
+  <div class="logo" aria-label="Allura Events" id="footLogo">Allura Events<sup>®</sup></div>
+</footer>
+
+<script src="menu.js?v=10"></script>
+<script src="homepage.js?v=1"></script>
+</body>
+</html>

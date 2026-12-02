@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allura Events Services</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="menu.css?v=10">
+<style>
+  .group { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(32px, 5vw, 96px); padding: clamp(48px, 8vh, 96px) var(--gutter); }
+  /* all groups on black like the home page, separated by a hairline; each group's rows in a rounded dark panel */
+  .group + .group { border-top: 1px solid rgba(255,255,255,.1); }
+  /* every second group is light, so the list alternates dark / light; its rows sit in a white panel */
+  .group.tone-light, .group.tone-light + .group { border-top: 0; }
+  .group.tone-light .rows { background: #fff; border-color: rgba(11,11,11,.08); }
+  .group[hidden] { display: none; }
+  /* filter row: identical to the Tools page */
+  .hub-filter { display: flex; flex-wrap: wrap; gap: 8px; padding: clamp(48px, 8vh, 80px) var(--gutter) 24px; }
+  .hub-filter button { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; cursor: pointer; transition: background .3s, color .3s; }
+  .hub-filter button[aria-pressed="true"] { background: #fff; color: #000; }
+  .hub-filter button:not([aria-pressed="true"]):hover { border-color: #fff; }
+  .rows { background: #272727; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 4px clamp(16px, 2vw, 28px); }
+  .rows .svc:first-child { border-top: 0; }
+  .rows .svc:last-child { border-bottom: 0; }
+  .group-head { position: sticky; top: 96px; align-self: start; }
+  .group-head .num { font-size: 14px; opacity: .55; }
+  .group-head h2 { margin-top: 8px; font-size: clamp(40px, 4.6vw, 84px); font-weight: 400; letter-spacing: -.045em; line-height: .92; }
+  .group-head p { margin-top: 20px; max-width: 30ch; font-size: 17px; line-height: 1.4; opacity: .65; }
+  .group-head .more { display: block; margin-top: 18px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+  .group-head .count { display: inline-block; margin-top: 24px; font-size: 13px; padding: 6px 12px; border: 1px solid currentColor; border-radius: 999px; opacity: .6; }
+
+  .rows { list-style: none; }
+  .svc {
+    position: relative; display: grid; grid-template-columns: 56px 1fr 1.2fr 24px; gap: 20px; align-items: baseline;
+    padding: 26px 0; border-top: 1px solid rgba(255,255,255,.18); scroll-margin-top: 100px;
+  }
+  .light .svc { border-color: rgba(0,0,0,.14); }
+  .svc:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
+  .light .svc:last-child { border-bottom-color: rgba(0,0,0,.14); }
+  .svc .n { font-size: 13px; opacity: .5; }
+  .svc h3 { font-size: clamp(22px, 2.2vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; }
+  .svc p { font-size: 16px; line-height: 1.45; opacity: .65; }
+  .svc .go { font-size: 18px; opacity: 0; transform: translate(-6px, 6px); transition: opacity .3s, transform .6s cubic-bezier(.19, 1, .22, 1); }
+  .svc::before {
+    content: ""; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1; background: currentColor; opacity: 0;
+    transition: opacity .4s;
+  }
+  .group { position: relative; isolation: isolate; }
+  @media (hover: hover) and (pointer: fine) {
+    .svc:hover::before { opacity: .06; }
+    .svc:hover .go { opacity: 1; transform: none; }
+  }
+  /* arriving from a menu link highlights the row briefly */
+  .svc.flash::before { animation: flash 2.2s ease-out; }
+  @keyframes flash { 0%, 30% { opacity: .14; } 100% { opacity: 0; } }
+
+  @media (max-width: 900px) {
+    .group { grid-template-columns: 1fr; }
+    .group-head { position: static; }
+    .svc { grid-template-columns: 40px 1fr; }
+    .svc p { grid-column: 2; }
+    .svc .go { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <span class="brand-slot" aria-hidden="true"></span>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="case-studies.html">Case studies</a>
+    <a class="active" href="services.html" data-menu="services">Services</a>
+    <a href="tools.html" data-menu="tools">Tools</a>
+    <a href="blog.html">Blog</a>
+  </nav>
+  <a class="cta" href="index.html#contact">Let's talk ↗</a>
+</header>
+<a class="site-logo" href="index.html" aria-label="Allura Events home"><img class="on-light" src="brand/allura-events-logo.png" alt="Allura Events" width="618" height="150"><img class="on-dark" src="brand/allura-events-logo-light.png" alt="" width="618" height="150"></a>
+
+<main>
+  <section class="page-hero photo" style="--hero-img:url('media/big-conference.webp')">
+    <p class="page-eyebrow">Allura Events</p>
+    <h1><span class="mask"><span>Services</span></span></h1>
+    <div class="sub">
+      <p>Everything it takes to stand out at a tradeshow or event: the strategy and planning, a booth that stops the aisle, live and hybrid production, interactive experiences and activations people remember. Hire us for one piece or the whole program.</p>
+    </div>
+  </section>
+
+  <div class="hub-filter" role="group" aria-label="Filter by service" id="groupChips"></div>
+  <div id="groups"></div>
+
+  <section class="cta-band">
+    <h2><span class="mask"><span>Not sure where</span></span><span class="mask"><span>to start?</span></span></h2>
+    <a class="button" href="index.html#contact">Let's talk ↗</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-top">
+    <a class="foot-brand" href="index.html" aria-label="Allura Events home"><img src="brand/allura-events-logo-light.png" alt="Allura Events" width="618" height="150"></a>
+    <a class="foot-cta" href="index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-about">
+      <p>Tradeshow strategy and planning, custom booth builds, live and hybrid events, interactive experiences and event activations, run by one team.</p>
+    </div>
+    <nav aria-label="Services"><h4>Services</h4><div data-foot-services></div></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="case-studies.html">Case studies</a><a href="services.html">All services</a><a href="tools.html">Free tools</a><a href="blog.html">Blog</a></nav>
+    <div class="foot-contact"><h4>Get in touch</h4><a class="foot-social" href="https://www.linkedin.com/company/allura-global/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
+  </div>
+  <div class="foot-bar"><span>© <span data-year>2026</span> Allura Events. All rights reserved.</span><a href="https://www.alluraglobal.com/" target="_blank" rel="noopener">An Allura Global company <span class="arr">↗</span></a></div>
+</footer>
+
+<script src="menu.js?v=10"></script>
+<script>
+// Render the service groups from the shared list in menu.js
+const groups = ALLURA.services;
+// Filter row, same format as the Tools page: "All (5)" then each service with its count of services
+const chipRow = document.getElementById("groupChips");
+chipRow.innerHTML = `<button type="button" data-key="all" aria-pressed="true">All (${groups.length})</button>` +
+  groups.map(g => `<button type="button" data-key="${g.key}" aria-pressed="false">${g.short} (${g.items.length})</button>`).join("");
+document.getElementById("groups").innerHTML = groups.map((g, gi) => `
+  <section class="group${gi % 2 ? " light tone-light" : ""}" id="${g.key}">
+    <div class="group-head">
+      <span class="num">(${g.num})</span>
+      <h2>${g.title}</h2>
+      <p>${g.intro}</p>
+      <span class="count">${g.items.length} services</span>
+      <a class="more" href="services/${g.page}.html">Explore ${g.title} <span class="arr">→</span></a>
+    </div>
+    <ol class="rows">
+      ${g.items.map((s, i) => `
+        <li class="svc" id="${s.slug}">
+          <span class="n">${g.num}.${String(i + 1).padStart(2, "0")}</span>
+          <h3>${s.name}</h3>
+          <p>${s.blurb}</p>
+          <a class="go" href="index.html#contact" aria-label="Ask about ${s.name}">↗</a>
+        </li>`).join("")}
+    </ol>
+  </section>`).join("");
+
+// Buttons jump to their service group (All = back to the first one); the highlighted button follows the group in view
+const setActive = key => chipRow.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.key === key)));
+chipRow.addEventListener("click", e => {
+  const b = e.target.closest("button[data-key]");
+  if (!b) return;
+  const target = b.dataset.key === "all" ? document.getElementById("groups") : document.getElementById(b.dataset.key);
+  setActive(b.dataset.key);
+  if (window.lenis) lenis.scrollTo(target, { offset: -150, duration: 1.2 });
+  else target.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site.js?v=10"></script>
+<script>
+// Section heads and rows rise in as they enter
+gsap.utils.toArray(".group").forEach(g => {
+  gsap.from(g.querySelectorAll(".group-head > *"), {
+    y: 24, opacity: 0, duration: 1.2, ease: "expo.out", stagger: .08,
+    scrollTrigger: { trigger: g, start: "top 80%" }
+  });
+});
+gsap.utils.toArray(".svc").forEach(r => {
+  gsap.from(r.children, {
+    y: 18, opacity: 0, duration: 1, ease: "expo.out", stagger: .05,
+    scrollTrigger: { trigger: r, start: "top 92%" }
+  });
+});
+// Keep the button row in step with the group on screen
+document.querySelectorAll("#groups .group").forEach(g => ScrollTrigger.create({
+  trigger: g, start: "top 55%", end: "bottom 55%",
+  onToggle: self => { if (self.isActive) setActive(g.id); }
+}));
+ScrollTrigger.create({ trigger: "#groups", start: "top 55%", onLeaveBack: () => setActive("all") });
+// Highlight the row a menu link pointed at
+const flash = () => {
+  const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (el && el.classList.contains("svc")) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+};
+addEventListener("load", () => setTimeout(flash, 900));
+addEventListener("popstate", flash);
+document.addEventListener("click", e => { if (e.target.closest('a[href^="services.html#"], a[href^="#"]')) setTimeout(flash, 900); });
+</script>
+</body>
+</html>

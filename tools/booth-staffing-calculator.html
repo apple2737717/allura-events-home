@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Show Booth Staffing Calculator | Allura Events</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="../brand/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Free booth staffing calculator. Estimate how many staff you need on the floor and in total from expected visitors, show hours, conversation and shift length.">
+<link rel="canonical" href="https://www.alluramedia.com/tools/booth-staffing-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allura Events">
+<meta property="og:title" content="Trade Show Booth Staffing Calculator | Allura Events">
+<meta property="og:description" content="Free booth staffing calculator. Estimate how many staff you need on the floor and in total from expected visitors, show hours, conversation and shift length.">
+<meta property="og:url" content="https://www.alluramedia.com/tools/booth-staffing-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Trade Show Booth Staffing Calculator | Allura Events">
+<meta name="twitter:description" content="Free booth staffing calculator. Estimate how many staff you need on the floor and in total from expected visitors, show hours, conversation and shift length.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=10">
+<link rel="stylesheet" href="../menu.css?v=10">
+<link rel="stylesheet" href="../tools/tool.css?v=10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Booth staffing calculator",
+      "url": "https://www.alluramedia.com/tools/booth-staffing-calculator.html",
+      "description": "Free booth staffing calculator. Estimate how many staff you need on the floor and in total from expected visitors, show hours, conversation and shift length.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Allura Events",
+        "url": "https://www.alluramedia.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.alluramedia.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.alluramedia.com/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Booth staffing calculator",
+          "item": "https://www.alluramedia.com/tools/booth-staffing-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many people should staff a 10x10 booth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually two or three at a time. More than that and the booth feels crowded, which puts visitors off stepping in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should salespeople or marketers staff the booth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both, in clear roles. Salespeople handle qualified conversations and meetings; marketers or event staff greet, qualify and capture leads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool store my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything is calculated in your browser and nothing is sent anywhere."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <span class="brand-slot" aria-hidden="true"></span>
+  <nav aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../case-studies.html">Case studies</a>
+    <a href="../services.html" data-menu="services">Services</a>
+    <a class="active" href="../tools.html" data-menu="tools">Tools</a>
+    <a href="../blog.html">Blog</a>
+  </nav>
+  <a class="cta" href="../index.html#contact">Let's talk ↗</a>
+</header>
+<a class="site-logo" href="../index.html" aria-label="Allura Events home"><img class="on-light" src="../brand/allura-events-logo.png" alt="Allura Events" width="618" height="150"><img class="on-dark" src="../brand/allura-events-logo-light.png" alt="" width="618" height="150"></a>
+<main>
+  <section class="tool-hero">
+    <div>
+      <p class="cat">Planning tool</p>
+      <h1>Booth staffing calculator</h1>
+    </div>
+    <div>
+      <p class="lead">Work out how many people you need in the booth at once, and in total across shifts, so every serious visitor gets a conversation.</p>
+      <div class="tool-hero-actions">
+        <a class="pill-btn" href="#tool">Use the tool <span aria-hidden="true">↓</span></a>
+        <ul class="facts"><li>Free</li><li>No sign-up</li><li>Runs in your browser</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-app" id="tool" aria-label="Booth staffing calculator">
+    <h2 class="app-title">Booth staffing calculator</h2>
+<div class="cols">
+  <div>
+    <h3>The show</h3>
+    <div class="fields">
+      <label>Expected show attendees<input type="number" min="0" step="1" id="att" value="12000" inputmode="numeric"></label>
+      <label>Share who are your target buyers<span class="affix pct" data-affix="%"><input type="number" min="0" max="100" step="any" id="target" value="15" inputmode="decimal"></span></label>
+      <label>Share of them you can reach<span class="affix pct" data-affix="%"><input type="number" min="0" max="100" step="any" id="reach" value="30" inputmode="decimal"></span><span class="hint">Realistic share who will stop and talk.</span></label>
+      <label>Show hours (all days)<input type="number" min="0" step="any" id="hours" value="21" inputmode="decimal"></label>
+      <label>Minutes per conversation<input type="number" min="1" step="any" id="mins" value="8" inputmode="decimal"></label>
+      <label>Shift length (hours)<input type="number" min="1" step="any" id="shift" value="4" inputmode="decimal"></label>
+    </div>
+  </div>
+  <div>
+    <h3>Staffing plan</h3>
+    <div class="results">
+      <div class="stat"><small>Conversations to have</small><strong id="conv">–</strong></div>
+      <div class="stat"><small>Conversations per hour</small><strong id="perhr">–</strong></div>
+      <div class="stat accent"><small>Staff on the floor at once</small><strong id="floor">–</strong></div>
+      <div class="stat"><small>Staff needed in total</small><strong id="total">–</strong></div>
+      <div class="stat"><small>Suggested booth area</small><strong id="area">–</strong></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+  </div>
+</div>
+  </section>
+
+  <article class="tool-content tone-light">
+  <section>
+    <h2>How the staffing estimate works</h2>
+<div class="formula">Conversations = attendees × target-buyer share × reachable share<br>Per person per hour = 60 ÷ minutes per conversation × 75%<br>Staff on the floor = conversations per hour ÷ per person per hour (minimum 2)</div>
+<p>The 75% allows for walking, scanning badges, writing notes and the moments between visitors. Shifts are based on a show day of up to seven hours, and the booth area uses the common rule of thumb of about 50 sq ft of open floor per person working the booth.</p>
+  </section>
+  <section>
+    <h2>Staffing tips that lift results</h2>
+<ul>
+  <li><strong>Keep shifts to about four hours.</strong> Energy and conversation quality drop sharply after that.</li>
+  <li><strong>Staff for the peaks.</strong> Mornings and the hour after keynotes are usually busiest; schedule your strongest people then.</li>
+  <li><strong>Separate roles.</strong> One person greets and qualifies, others run demos and meetings.</li>
+  <li><strong>Brief everyone.</strong> Openers, qualifying questions and how to end each conversation with a next step.</li>
+</ul>
+  </section>
+  <section>
+    <h2>Why we built it</h2>
+<p>Understaffed booths lose the visitors they paid to attract; overstaffed booths look closed off and cost more in travel. This is the estimate we start from before adjusting for each show's traffic patterns.</p>
+  </section>
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How many people should staff a 10x10 booth?</summary><p>Usually two or three at a time. More than that and the booth feels crowded, which puts visitors off stepping in.</p></details>
+    <details><summary>Should salespeople or marketers staff the booth?</summary><p>Both, in clear roles. Salespeople handle qualified conversations and meetings; marketers or event staff greet, qualify and capture leads.</p></details>
+    <details><summary>Does this tool store my data?</summary><p>No. Everything is calculated in your browser and nothing is sent anywhere.</p></details>
+  </section>
+  </article>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <ul class="tool-cards">
+<li class="tool-card" data-cat="Planning"><a href="booth-size-calculator.html"><small>Planning</small><strong>Booth size calculator</strong><span>Find the booth size your staff, displays and meeting space need, from a 10x10 inline to an island.</span><em>Open tool <span class="arr">→</span></em></a></li>
+<li class="tool-card" data-cat="Leads &amp; ROI"><a href="lead-goal-calculator.html"><small>Leads &amp; ROI</small><strong>Trade show lead goal calculator</strong><span>Work back from a revenue goal to the leads, conversations and meetings your booth needs.</span><em>Open tool <span class="arr">→</span></em></a></li>
+<li class="tool-card" data-cat="Planning"><a href="trade-show-budget-calculator.html"><small>Planning</small><strong>Trade show budget calculator</strong><span>Build a full show budget, from booth space to travel, with a contingency and cost breakdown.</span><em>Open tool <span class="arr">→</span></em></a></li>
+    </ul>
+  </section>
+
+  <section class="cta-band">
+    <h2><span class="mask"><span>Want us to run</span></span><span class="mask"><span>the numbers for you?</span></span></h2>
+    <a class="button" href="../index.html#contact">Let's talk ↗</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-top">
+    <a class="foot-brand" href="../index.html" aria-label="Allura Events home"><img src="../brand/allura-events-logo-light.png" alt="Allura Events" width="618" height="150"></a>
+    <a class="foot-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-about">
+      <p>Tradeshow strategy and planning, custom booth builds, live and hybrid events, interactive experiences and event activations, run by one team.</p>
+    </div>
+    <nav aria-label="Services"><h4>Services</h4><div data-foot-services></div></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="../case-studies.html">Case studies</a><a href="../services.html">All services</a><a href="../tools.html">Free tools</a><a href="../blog.html">Blog</a></nav>
+    <div class="foot-contact"><h4>Get in touch</h4><a class="foot-social" href="https://www.linkedin.com/company/allura-global/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
+  </div>
+  <div class="foot-bar"><span>© <span data-year>2026</span> Allura Events. All rights reserved.</span><a href="https://www.alluraglobal.com/" target="_blank" rel="noopener">An Allura Global company <span class="arr">↗</span></a></div>
+</footer>
+
+<script src="tool-common.js?v=10"></script>
+<script>
+bind(["att", "target", "reach", "hours", "mins", "shift"], () => {
+  const conv = num("att") * num("target") / 100 * num("reach") / 100, hours = num("hours");
+  const perHr = hours > 0 ? conv / hours : NaN;
+  // one person holds about 60 / minutes conversations an hour; assume ~75% of their time is spent talking
+  const perPerson = 60 / Math.max(num("mins"), 1) * 0.75;
+  const floor = Number.isFinite(perHr) ? Math.max(2, Math.ceil(perHr / perPerson)) : NaN;
+  const shiftsPerDay = num("shift") > 0 ? Math.ceil(Math.min(hours, 7) / num("shift")) : 1;
+  const total = floor * shiftsPerDay;
+  $("conv").textContent = count(conv);
+  $("perhr").textContent = Number.isFinite(perHr) ? perHr.toFixed(1) : "–";
+  $("floor").textContent = count(floor);
+  $("total").textContent = count(total);
+  $("area").textContent = Number.isFinite(floor) ? (floor * 50).toLocaleString("en-US") + " sq ft" : "–";
+  if (!Number.isFinite(floor)) verdict("verdict", "", "Enter show hours to build the plan.");
+  else verdict("verdict", "good", `Plan for ${floor} people on the floor at any time, rotating through ${shiftsPerDay} shift${shiftsPerDay > 1 ? "s" : ""} a day (${total} people in total). Allow about 50 sq ft of open floor per person working the booth.`);
+});
+</script>
+<script src="../menu.js?v=10"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../site.js?v=10"></script>
+
+<script>
+gsap.utils.toArray(".tool-content section, .related").forEach(el =>
+  gsap.from(el, { y: 30, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 92%" } }));
+gsap.from(".tool-hero > *, .tool-app", { y: 30, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .08, clearProps: "transform,opacity" });
+</script>
+</body>
+</html>
