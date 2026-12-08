@@ -128,18 +128,27 @@
   .article .body blockquote { border-left: 2px solid #0b0b0b; padding-left: 20px; font-size: 21px; line-height: 1.45; color: #0b0b0b; }
   .article .source { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.12); font-size: 14px; color: rgba(11,11,11,.6); }
   .article .source a { border-bottom: 1px solid currentColor; }
-  /* previous / next: two cards side by side; when there is only one, it takes the whole row */
-  .article .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 48px; }
+  /* previous / next: clean white cards with a thumbnail of the linked post; orange only as a small accent.
+     When there is only one, it takes the whole row */
+  .article .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(0,0,0,.12); }
   .article .pager a {
-    display: block; padding: 26px; background: #f2884b; color: #0b0b0b; border: 1px solid #f2884b; border-radius: 20px; cursor: pointer;
-    transition: background .4s, border-color .4s, transform .6s cubic-bezier(.19, 1, .22, 1);
+    display: grid; grid-template-columns: 84px 1fr 44px; align-items: center; gap: 18px;
+    padding: 14px 18px 14px 14px; background: #fff; color: #0b0b0b; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; cursor: pointer;
+    transition: border-color .4s, box-shadow .4s, transform .6s cubic-bezier(.19, 1, .22, 1);
   }
-  .article .pager a:hover { background: #fbe3d3; border-color: rgba(242,136,75,.45); transform: translateY(-2px); }
-  .article .pager .arr { color: #0b0b0b !important; }   /* arrow stays dark on the orange card */
-  .article .pager .next { text-align: right; grid-column: 2; }
+  .article .pager a:hover { border-color: rgba(242,136,75,.5); box-shadow: 0 14px 34px -18px rgba(0,0,0,.25); transform: translateY(-2px); }
+  .article .pager .thumb { width: 84px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #e4e1db; }
+  .article .pager .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.19, 1, .22, 1); }
+  .article .pager a:hover .thumb img { transform: scale(1.06); }
+  .article .pager small { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #e05a17; }
+  .article .pager strong { display: block; margin-top: 6px; font-size: clamp(16px, 1.4vw, 19px); font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+  .article .pager .go {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px;
+    border: 1px solid rgba(0,0,0,.14); color: #0b0b0b; transition: background .4s, border-color .4s, color .4s;
+  }
+  .article .pager a:hover .go { background: #f2884b; border-color: #f2884b; color: #0b0b0b; }
+  .article .pager .next { grid-column: 2; }
   .article .pager a:only-child { grid-column: 1 / -1; }
-  .article .pager small { font-size: 13px; opacity: .6; }
-  .article .pager strong { display: block; margin-top: 8px; font-size: clamp(19px, 1.8vw, 26px); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; }
   @media (max-width: 600px) {
     .article .pager { grid-template-columns: 1fr; } .article .pager .next { grid-column: auto; }
     .article .meta::after { display: none; }
@@ -432,8 +441,8 @@ function render(p) {
     <div class="body">${p.body}</div>
     ${p.source ? `<p class="source">Originally published on <a href="${p.source}" target="_blank" rel="noopener">alluraglobal.com</a></p>` : ""}
     <nav class="pager" aria-label="More posts">
-      ${prev ? `<a class="prev" href="#${prev.slug}"><small><span class="arr">←</span> Previous post</small><strong>${prev.title}</strong></a>` : ""}
-      ${next ? `<a class="next" href="#${next.slug}"><small>Next post <span class="arr">→</span></small><strong>${next.title}</strong></a>` : ""}
+      ${prev ? `<a class="prev" href="#${prev.slug}"><span class="thumb"><img src="${prev.image}" alt="" loading="lazy"></span><span><small>Previous post</small><strong>${prev.title}</strong></span><span class="go" aria-hidden="true">←</span></a>` : ""}
+      ${next ? `<a class="next" href="#${next.slug}"><span class="thumb"><img src="${next.image}" alt="" loading="lazy"></span><span><small>Next post</small><strong>${next.title}</strong></span><span class="go" aria-hidden="true">→</span></a>` : ""}
     </nav>`;
   panel.scrollTop = 0;
 }
