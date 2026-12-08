@@ -62,7 +62,7 @@ const SITE_BASE = new URL(".", document.currentScript.src).href;
     a.setAttribute("aria-haspopup", "true");
     a.setAttribute("aria-expanded", "false");
     a.setAttribute("aria-controls", dd.id);
-    a.insertAdjacentHTML("beforeend", '<span class="menu-caret" aria-hidden="true">+</span>');
+    a.insertAdjacentHTML("beforeend", '<span class="menu-caret" aria-hidden="true"><svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>');
     menus[key] = { a, dd };
 
     a.addEventListener("mouseenter", () => show(key));

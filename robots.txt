@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.alluramedia.com/sitemap.xml
+Sitemap: https://apple2737717.github.io/allura-events-home/sitemap.xml

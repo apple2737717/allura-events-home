@@ -1,9 +1,12 @@
 /* Navbar dropdowns (see menu.js): a compact list under the link, above the fixed header. */
 .menu-caret {
-  display: inline-block; margin-left: 4px; font-size: 11px; line-height: 1;
+  display: inline-flex; align-items: center; margin-left: 6px; line-height: 1; vertical-align: middle;
+  position: relative; top: -1px;
   transition: transform .5s cubic-bezier(.19, 1, .22, 1);
 }
-[data-menu].menu-open .menu-caret { transform: rotate(45deg); }
+.menu-caret svg { display: block; }
+/* small chevron: points down, flips up while the dropdown is open */
+[data-menu].menu-open .menu-caret { transform: rotate(180deg); }
 [data-menu].menu-open::after { transform: scaleX(1) !important; transform-origin: left !important; }
 
 .dropdown {
